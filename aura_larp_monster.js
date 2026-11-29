@@ -1519,10 +1519,22 @@
         isGlobalTimeVerified = true;
         noInternetError = false;
 
-        if (offlinePct > 0 && s.lastGlobalTime && globalNowMs > s.lastGlobalTime) {
+        if (s.lastGlobalTime && globalNowMs > s.lastGlobalTime) {
             const elapsedSec = (globalNowMs - s.lastGlobalTime) / 1000;
 
-            if (elapsedSec >= 2) {
+            if (elapsedSec > 0) {
+                // Концентрація магії та риби відновлюється і під час офлайну:
+                // +1% за кожні 20 секунд, максимум 100%. Тимчасові зілля
+                // офлайн не діють і не витрачають свій час дії.
+                const magicConcentrationBefore = Number(s.magicConcentration) || 0;
+                const fishConcentrationBefore = Number(s.fishConcentration) || 0;
+                s.magicConcentration = Math.min(100, magicConcentrationBefore + elapsedSec / 20);
+                s.fishConcentration = Math.min(100, fishConcentrationBefore + elapsedSec / 20);
+            }
+
+            // Інший офлайн-прогрес (пересування та ларпи) залишається
+            // підпорядкованим чинному відсотку офлайн-заробітку.
+            if (elapsedSec >= 2 && offlinePct > 0) {
                 let remainingMoveSec = elapsedSec;
                 const moveSpeed = getCharacterMoveSpeed(false);
                 while (s.currentStep !== s.targetStep && remainingMoveSec > 0) {
