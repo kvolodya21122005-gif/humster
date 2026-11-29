@@ -288,7 +288,7 @@
     // Кімната 50 сходинки (Моб Бойова Квочка Ряба + Когут + Золотий Когут)
     const CHICKEN_MOB_NAME = 'Бойова Квочка Ряба';
     const CHICKEN_MAX_HP = 1000;
-    const ROOSTER_MAX_HP = 100000;
+    const ROOSTER_MAX_HP = 15000;
     const CHICKEN_BASE_CLICK_DAMAGE = 10;
     const CHICKEN_BASE_FEATHER_DROP = 10;
     const CHICKEN_BASE_RESPAWN_SEC = 300; // 5 хвилин
