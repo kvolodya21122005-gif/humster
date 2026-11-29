@@ -478,7 +478,7 @@
     // НОВІ КІМНАТИ 170–220. Назви титулів і риб змінюються тут.
     // ==========================================================
     const TITLE_CONFIG = [
-        { id: 'pathfinder', name: 'Мандрівник', icon: '🧭', chance: 55, mult: 1.05 },
+        { id: 'pathfinder', name: 'Мандрівник', icon: '🧭', chance: 54.993725, mult: 1.05 },
         { id: 'snow_whisper', name: 'Шепіт Снігу', icon: '❄️', chance: 35, mult: 1.10 },
         { id: 'larp_keeper', name: 'Хранитель Ларпів', icon: '👑', chance: 6, mult: 1.20 },
         { id: 'arcane_spark', name: 'Магічна Іскра', icon: '✨', chance: 2, mult: 1.30 },
@@ -489,8 +489,21 @@
         { id: 'void_emperor', name: 'Імператор Порожнечі', icon: '🌌', chance: 0.04, mult: 2.40 },
         { id: 'eternal', name: 'Вічний', icon: '♾️', chance: 0.008, mult: 3.00 },
         { id: 'primordial', name: 'Первісний', icon: '☄️', chance: 0.0016, mult: 3.80 },
-        { id: 'creator', name: 'Творець Світів', icon: '🌠', chance: 0.0004, mult: 5.20 }
+        { id: 'creator', name: 'Творець Світів', icon: '🌠', chance: 0.0004, mult: 5.20 },
+        { id: 'astral_messenger', name: 'Посланець Космосу', icon: '🪐', chance: 0.004, mult: 3.40 },
+        { id: 'time_warden', name: 'Хранитель Часу', icon: '⏳', chance: 0.001, mult: 4.20 },
+        { id: 'dimension_archon', name: 'Архонт Вимірів', icon: '🌀', chance: 0.0006, mult: 4.60 },
+        { id: 'reality_weaver', name: 'Ткач Реальності', icon: '🧵', chance: 0.0003, mult: 5.50 },
+        { id: 'eternal_watcher', name: 'Вічний Спостерігач', icon: '👁️', chance: 0.0002, mult: 5.80 },
+        { id: 'galaxy_lord', name: 'Повелитель Галактик', icon: '🌌', chance: 0.00008, mult: 6.60 },
+        { id: 'universe_architect', name: 'Архітектор Всесвіту', icon: '🏛️', chance: 0.00005, mult: 7.20 },
+        { id: 'primordial_essence', name: 'Первісна Сутність', icon: '🔮', chance: 0.00002, mult: 8.00 },
+        { id: 'beyond_all', name: 'Той, Хто Понад Усім', icon: '🌠', chance: 0.000015, mult: 9.00 },
+        { id: 'absolute', name: 'Абсолют', icon: '🔱', chance: 0.00001, mult: 10.00 }
     ];
+    // Для відображення: від найчастішого титулу до найрідкіснішого.
+    // Порядок базової конфігурації та логіка випадіння не змінюються.
+    const TITLE_CONFIG_BY_CHANCE = [...TITLE_CONFIG].sort((a, b) => b.chance - a.chance);
     const TITLE_OPEN_COST = 80000000000; // 80B ларпів
     const TITLE_OPEN_BASE_SEC = 1;
     const TITLE_UPGRADE_BASE_COST = 10000000000000; // 10T
@@ -874,7 +887,12 @@
             if (!TITLE_CONFIG.some(t => t.id === id) || count <= 0) delete s.titleCounts[id];
             else s.titleCounts[id] = count;
         });
-        if (!TITLE_CONFIG.some(t => t.id === s.activeTitleId) || !(s.titleCounts[s.activeTitleId] > 0)) s.activeTitleId = null;
+        // Автоматично екіпіруємо найкращий за множником титул з усіх наявних.
+        const bestOwnedTitle = TITLE_CONFIG.reduce((best, title) => {
+            if ((s.titleCounts[title.id] || 0) <= 0) return best;
+            return !best || title.mult > best.mult ? title : best;
+        }, null);
+        s.activeTitleId = bestOwnedTitle ? bestOwnedTitle.id : null;
         if (!TITLE_CONFIG.some(t => t.id === s.pendingTitleId)) s.pendingTitleId = null;
         s.titleAutoOpen = Boolean(s.titleAutoOpen);
 
@@ -2312,17 +2330,27 @@
     }
 
 
+    function getBestOwnedTitle(s = initAuraLarpMonsterState()) {
+        return TITLE_CONFIG.reduce((best, title) => {
+            if ((s.titleCounts[title.id] || 0) <= 0) return best;
+            return !best || title.mult > best.mult ? title : best;
+        }, null);
+    }
+
+    function equipBestOwnedTitle(s = initAuraLarpMonsterState()) {
+        const best = getBestOwnedTitle(s);
+        s.activeTitleId = best ? best.id : null;
+        return best;
+    }
+
     function getActiveTitleMultiplier() {
-        const s = initAuraLarpMonsterState();
-        const title = TITLE_CONFIG.find(t => t.id === s.activeTitleId && (s.titleCounts[t.id] || 0) > 0);
+        const title = equipBestOwnedTitle(initAuraLarpMonsterState());
         return title ? title.mult : 1;
     }
 
     function getBestOwnedTitleMultiplier() {
-        const s = initAuraLarpMonsterState();
-        let best = 0;
-        TITLE_CONFIG.forEach(t => { if ((s.titleCounts[t.id] || 0) > 0) best = Math.max(best, t.mult); });
-        return best;
+        const best = getBestOwnedTitle(initAuraLarpMonsterState());
+        return best ? best.mult : 0;
     }
 
     function getMagicMultiplier() {
@@ -2735,6 +2763,7 @@
         const wholeTotalOrangutanHeads = Math.floor(s.totalOrangutanHeads || s.orangutanHeads || 0);
         const highestIncomePerSec = Number(getHighestStepLarpPerSecond(false).toFixed(2));
         const rarestCaughtFish = getRarestCaughtFish(s);
+        const bestOwnedTitle = getBestOwnedTitle(s);
 
         try {
             firebase.database().ref('leaderboard_aura_larp/' + root.playerId).set({
@@ -2751,7 +2780,10 @@
                 totalFireSnow: wholeTotalFireSnow,
                 totalOrangutanHeads: wholeTotalOrangutanHeads,
                 totalTitles: Math.floor(s.titleOpenedTotal || 0),
-                bestTitleMult: Number(getBestOwnedTitleMultiplier() || 0),
+                bestTitleMult: Number(bestOwnedTitle ? bestOwnedTitle.mult : 0),
+                bestTitleId: bestOwnedTitle ? bestOwnedTitle.id : null,
+                bestTitleName: bestOwnedTitle ? bestOwnedTitle.name : null,
+                bestTitleIcon: bestOwnedTitle ? bestOwnedTitle.icon : null,
                 totalMagic: Math.floor(s.totalMagic || s.magic || 0),
                 totalPotionsBrewed: Math.floor(s.potionsBrewedTotal || 0),
                 totalFish: Math.floor(s.totalFish || s.fish || 0),
@@ -5674,14 +5706,30 @@
         const myId = root.playerId || 'local_player';
         const myName = root.nickname || 'Ви';
         const excluded = isLartsuNickname(myName);
-        const myEntry = { id: myId, name: myName, val: Number(localValue) || 0, isPlayer: true };
+        const isBestTitleBoard = fieldName === 'bestTitleMult';
+        const localBestTitle = isBestTitleBoard ? getBestOwnedTitle() : null;
+        const myEntry = {
+            id: myId,
+            name: myName,
+            val: Number(localValue) || 0,
+            titleName: localBestTitle ? localBestTitle.name : null,
+            titleIcon: localBestTitle ? localBestTitle.icon : null,
+            isPlayer: true
+        };
         const draw = rows => {
             const target = document.getElementById(listId);
             if (!target) return;
             rows = rows.filter(row => !isLartsuNickname(row.name)).sort((a, b) => b.val - a.val).slice(0, 30);
             target.innerHTML = rows.length ? rows.map((row, idx) => {
                 const rank = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-                return `<div class="alm-snow-lb-row ${row.isPlayer ? 'is-player' : ''}"><span class="alm-snow-lb-rank">${rank}</span><span class="alm-snow-lb-name">${row.name}${row.isPlayer ? ' (Ви)' : ''}</span><span class="alm-snow-lb-val">${formatValue(row.val)}</span></div>`;
+                let valueLabel = formatValue(row.val);
+                if (isBestTitleBoard) {
+                    const matchedTitle = TITLE_CONFIG.find(title => Math.abs(Number(title.mult) - Number(row.val)) < 1e-9);
+                    const titleName = row.titleName || (matchedTitle ? matchedTitle.name : null);
+                    const titleIcon = row.titleIcon || (matchedTitle ? matchedTitle.icon : '🎖️');
+                    valueLabel = row.val > 0 && titleName ? `${titleIcon} ${titleName}` : '—';
+                }
+                return `<div class="alm-snow-lb-row ${row.isPlayer ? 'is-player' : ''}"><span class="alm-snow-lb-rank">${rank}</span><span class="alm-snow-lb-name">${row.name}${row.isPlayer ? ' (Ви)' : ''}</span><span class="alm-snow-lb-val">${valueLabel}</span></div>`;
             }).join('') : `<div style="color:#94a3b8;font-size:0.8rem;text-align:center;padding:10px;">Немає даних</div>`;
         };
         if (typeof dbAvailable === 'undefined' || !dbAvailable || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
@@ -5691,7 +5739,12 @@
         firebase.database().ref('leaderboard_aura_larp').once('value', snapshot => {
             const data = snapshot.val() || {};
             const rows = Object.keys(data).map(id => ({
-                id, name: data[id].name || 'Гравець', val: Number(data[id][fieldName]) || 0, isPlayer: id === myId
+                id,
+                name: data[id].name || 'Гравець',
+                val: Number(data[id][fieldName]) || 0,
+                titleName: data[id].bestTitleName || null,
+                titleIcon: data[id].bestTitleIcon || null,
+                isPlayer: id === myId
             }));
             if (!excluded && !rows.some(row => row.id === myId)) rows.push(myEntry);
             draw(excluded ? rows.filter(row => row.id !== myId) : rows);
@@ -5764,31 +5817,30 @@
         if (step === 170) {
             const bestMult = getBestOwnedTitleMultiplier();
             const activeTitle = TITLE_CONFIG.find(t => t.id === s.activeTitleId);
-            const titleCards = [...TITLE_CONFIG].reverse().map(title => {
+            const titleCards = TITLE_CONFIG_BY_CHANCE.map(title => {
                 const count = s.titleCounts[title.id] || 0;
                 const isActive = s.activeTitleId === title.id;
-                return `<button class="alm-advanced-title-slot ${count > 0 ? 'owned' : 'unowned'} ${isActive ? 'selected' : ''}" ${count > 0 ? `onclick="window.selectAuraLarpTitle('${title.id}')"` : 'disabled'}><span class="alm-advanced-slot-icon">${title.icon}</span><span class="alm-advanced-slot-name">${title.name}</span><span class="alm-advanced-slot-info">${count > 0 ? `Кількість: ${formatWholeNumber(count)}` : 'Не отримано'}</span><span class="alm-advanced-slot-mult">x${title.mult.toFixed(2)}</span>${isActive ? '<span class="alm-advanced-selected">АКТИВНИЙ</span>' : ''}</button>`;
+                return `<div class="alm-advanced-title-slot ${count > 0 ? 'owned' : 'unowned'} ${isActive ? 'selected' : ''}"><span class="alm-advanced-slot-icon">${title.icon}</span><span class="alm-advanced-slot-name">${title.name}</span><span class="alm-advanced-slot-info">${count > 0 ? `Кількість: ${formatWholeNumber(count)}` : 'Не отримано'}</span><span class="alm-advanced-slot-mult">x${title.mult.toFixed(2)}</span>${isActive ? '<span class="alm-advanced-selected">АВТОЕКІПІРОВАНО</span>' : ''}</div>`;
             }).join('');
-            const currentTitleChances = new Map(getTitleDropTable().map(t => [t.id, t.chance]));
+            const sortedTitleDropTable = getTitleDropTable().sort((a, b) => b.chance - a.chance);
             const discoveredTitleTypes = TITLE_CONFIG.filter(t => Number(s.titleCounts[t.id] || 0) > 0).length;
-            const chances = [...TITLE_CONFIG].map(t => {
-                const currentChance = currentTitleChances.get(t.id) ?? t.chance;
-                return `<div class="alm-advanced-chance-row"><span>${t.icon} ${t.name}</span><b>${formatTitleChancePercent(t.chance)}% (${formatTitleChancePercent(currentChance)}%)</b><span>x${t.mult.toFixed(2)}</span></div>`;
+            const chances = sortedTitleDropTable.map(t => {
+                return `<div class="alm-advanced-chance-row"><span>${t.icon} ${t.name}</span><b>${formatTitleChanceDisplay(t.baseChance)} (${formatTitleChanceDisplay(t.chance)})</b><span>x${t.mult.toFixed(2)}</span></div>`;
             }).join('');
             const duration = getTitleOpeningDuration();
             const opening = (s.titleOpenRemainingSec || 0) > 0;
             const pendingTitle = opening ? getPendingTitle(s) : null;
             const progress = opening ? Math.max(0, Math.min(100, (1 - s.titleOpenRemainingSec / duration) * 100)) : 0;
             return `${selectorHtml}${accessBannerHtml}
-                <div class="alm-advanced-room-head"><div class="alm-section-heading">🎖️ Кімната 170 — Зала титулів</div><div class="alm-advanced-room-description">Відкривайте титули за 80B ларпів. Одночасно активний лише один титул; дублікати додаються до кількості в тому самому слоті.</div></div>
+                <div class="alm-advanced-room-head"><div class="alm-section-heading">🎖️ Кімната 170 — Зала титулів</div><div class="alm-advanced-room-description">Відкривайте титули за 80B ларпів. Автоматично екіпірується найкращий отриманий титул; дублікати додаються до кількості в тому самому слоті.</div></div>
                 <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">🎖️ Відкрито титулів <b id="alm-title-total">${formatWholeNumber(s.titleOpenedTotal || 0)}</b></div><div class="alm-advanced-stat">👑 Найкращий титул <b id="alm-title-best">${bestMult ? `x${bestMult.toFixed(2)}` : '—'}</b></div><div class="alm-advanced-stat">✨ Активний <b id="alm-title-active">${activeTitle ? `x${activeTitle.mult.toFixed(2)}` : 'Немає'}</b></div></div>
                 <div class="alm-advanced-card ${canAct ? '' : 'dimmed'}"><div id="alm-title-open-stage" class="alm-title-open-stage"><div id="alm-title-open-icon" class="alm-title-open-icon ${opening ? 'rolling' : ''}">${opening ? (pendingTitle ? pendingTitle.icon : '🎴') : (activeTitle ? activeTitle.icon : '🎁')}</div><div id="alm-title-open-status" class="alm-advanced-muted">${opening ? `Відкривається: ${pendingTitle ? pendingTitle.name : 'титул'}…` : (s.lastOpenedTitleId ? `✅ Отримано: ${TITLE_CONFIG.find(t => t.id === s.lastOpenedTitleId)?.name || 'титул'}!` : (s.titleAutoOpen ? 'Автоматичне відкривання активне' : 'Готово до відкривання'))}</div><div class="alm-advanced-progress"><div id="alm-title-open-progress" style="width:${progress}%"></div></div><div class="alm-advanced-muted">Час відкривання: <b id="alm-title-open-time">${duration.toFixed(1)} сек</b> • Ціна: <b>80B ларпів</b></div></div>
                     <div class="alm-advanced-button-row"><button id="alm-title-open-one" class="alm-advanced-primary" onclick="window.openAuraLarpTitleOnce()" ${canAct && !opening && s.larp >= TITLE_OPEN_COST ? '' : 'disabled'}>🎁 Відкрити 1</button><button id="alm-title-auto" class="alm-advanced-secondary" onclick="window.toggleAuraLarpTitleAuto()" ${canAct && (s.titleAutoOpen || s.larp >= TITLE_OPEN_COST) ? '' : 'disabled'}>${s.titleAutoOpen ? '⏹ Зупинити авто' : '🔁 Авто'}</button></div>
                 </div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">⚙️ Прискорення відкривання</div><div class="alm-advanced-inline-row"><div><b>Рівень ${s.titleUpgradeLvl || 0}/${TITLE_UPGRADE_MAX_LVL}</b><div class="alm-advanced-muted">−0.1 сек за рівень • зараз ${duration.toFixed(1)} сек</div><div class="alm-advanced-muted">Наступна ціна: ${s.titleUpgradeLvl >= TITLE_UPGRADE_MAX_LVL ? 'МАКС' : `${formatLarpValue(getTitleUpgradeCost())} ларп`}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpTitleSpeed()" ${canAct && s.titleUpgradeLvl < TITLE_UPGRADE_MAX_LVL && s.larp >= getTitleUpgradeCost() ? '' : 'disabled'}>${s.titleUpgradeLvl >= TITLE_UPGRADE_MAX_LVL ? 'МАКС' : 'Покращити'}</button></div></div>
-                <div class="alm-advanced-card"><div class="alm-advanced-inline-row"><div class="alm-side-panel-title">🎒 Інвентар титулів</div><button class="alm-advanced-secondary" onclick="window.toggleAuraLarpTitleInventory()">${titleInventoryVisible ? 'Приховати' : 'Відкрити інвентар'}</button></div>${titleInventoryVisible ? `<div class="alm-advanced-title-grid">${titleCards}</div>` : `<div class="alm-advanced-muted">Усього різновидів: ${TITLE_CONFIG.filter(t => (s.titleCounts[t.id] || 0) > 0).length}/12 • Найкращий множник: ${bestMult ? `x${bestMult.toFixed(2)}` : '—'}</div>`}</div>
-                <div class="alm-advanced-card"><div class="alm-side-panel-title">🎲 Шанси випадіння титулів</div><div class="alm-advanced-muted">Початковий шанс (поточний шанс). Знайдено типів: <b>${discoveredTitleTypes}/12</b>. Кожен знайдений тип додає +10% до ваги випадіння всіх титулів із початковим шансом менше 1%.</div><div class="alm-advanced-chance-list">${chances}</div></div>
-                <div class="alm-advanced-leaderboards"><div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за кількістю відкритих титулів</div><div id="alm-title-total-lb-list" class="alm-snow-lb-list">Завантаження...</div></div><div class="alm-advanced-card"><div class="alm-side-panel-title">👑 Топ за найкращим титулом (лише множник)</div><div id="alm-title-best-lb-list" class="alm-snow-lb-list">Завантаження...</div></div></div>`;
+                <div class="alm-advanced-card"><div class="alm-advanced-inline-row"><div class="alm-side-panel-title">🎒 Інвентар титулів</div><button class="alm-advanced-secondary" onclick="window.toggleAuraLarpTitleInventory()">${titleInventoryVisible ? 'Приховати' : 'Відкрити інвентар'}</button></div>${titleInventoryVisible ? `<div class="alm-advanced-title-grid">${titleCards}</div>` : `<div class="alm-advanced-muted">Усього різновидів: ${TITLE_CONFIG.filter(t => (s.titleCounts[t.id] || 0) > 0).length}/${TITLE_CONFIG.length} • Найкращий множник: ${bestMult ? `x${bestMult.toFixed(2)}` : '—'}</div>`}</div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🎲 Шанси випадіння титулів</div><div class="alm-advanced-muted">Початковий шанс (поточний шанс). Знайдено типів: <b>${discoveredTitleTypes}/${TITLE_CONFIG.length}</b>. Кожен знайдений тип додає +10% до ваги випадіння всіх титулів із початковим шансом менше 1%.</div><div class="alm-advanced-chance-list">${chances}</div></div>
+                <div class="alm-advanced-leaderboards"><div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за кількістю відкритих титулів</div><div id="alm-title-total-lb-list" class="alm-snow-lb-list">Завантаження...</div></div><div class="alm-advanced-card"><div class="alm-side-panel-title">👑 Топ за найкращим титулом</div><div id="alm-title-best-lb-list" class="alm-snow-lb-list">Завантаження...</div></div></div>`;
         }
 
         if (step === 180) {
@@ -8950,7 +9002,7 @@
             @keyframes almTitleRoll { 0%{transform:rotate(0) scale(.9)} 50%{transform:rotate(180deg) scale(1.16)} 100%{transform:rotate(360deg) scale(.9)} }
             .alm-advanced-title-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin-top: 9px; }
             .alm-advanced-title-slot { position: relative; display: flex; flex-direction: column; gap: 3px; align-items: center; text-align: center; padding: 9px 6px; border: 1px solid rgba(148,163,184,.2); border-radius: 10px; background: rgba(30,41,59,.85); color: #f8fafc; min-width: 0; }
-            .alm-advanced-title-slot.owned { border-color: rgba(74,222,128,.4); cursor: pointer; }
+            .alm-advanced-title-slot.owned { border-color: rgba(74,222,128,.4); }
             .alm-advanced-title-slot.selected { border: 2px solid #facc15; background: rgba(113,63,18,.4); }
             .alm-advanced-title-slot.unowned { opacity: .48; }
             .alm-advanced-title-slot:disabled { color: #94a3b8; }
@@ -9041,6 +9093,16 @@
         return Number(n.toFixed(decimals)).toString();
     }
 
+    // Шанси титулів менше 1% показуємо як "1/N", а не дробовим відсотком.
+    function formatTitleChanceDisplay(value) {
+        const n = Number(value) || 0;
+        if (n > 0 && n < 1) {
+            const denominator = Math.max(1, Math.round(100 / n));
+            return `1/${denominator}`;
+        }
+        return `${formatTitleChancePercent(n)}%`;
+    }
+
     function rollWeightedEntry(config) {
         const roll = Math.random() * 100;
         let acc = 0;
@@ -9112,10 +9174,9 @@
         renderAuraLarpMonsterUI(false);
     }
 
-    function selectTitle(titleId) {
+    function selectTitle() {
         const s = initAuraLarpMonsterState();
-        if (!TITLE_CONFIG.some(t => t.id === titleId) || !(s.titleCounts[titleId] > 0)) return;
-        s.activeTitleId = s.activeTitleId === titleId ? null : titleId;
+        equipBestOwnedTitle(s);
         persistAuraLarpState(true);
         renderAuraLarpMonsterUI(false);
     }
@@ -9127,6 +9188,7 @@
         s.titleCounts[title.id] = (s.titleCounts[title.id] || 0) + 1;
         s.titleOpenedTotal = (s.titleOpenedTotal || 0) + 1;
         s.lastOpenedTitleId = title.id;
+        equipBestOwnedTitle(s);
         persistAuraLarpState(true);
         if (isAdvancedRoomLive(170)) renderAuraLarpMonsterUI(false);
     }
@@ -9578,6 +9640,7 @@
         const s = initAuraLarpMonsterState();
         if (activeRoomStep === 170) {
             renderAdvancedRoomLeaderboard('alm-title-total-lb-list', 'totalTitles', s.titleOpenedTotal || 0, value => formatWholeNumber(value));
+            // Сортування залишається за числовим множником, але в топі показуємо назву титулу.
             renderAdvancedRoomLeaderboard('alm-title-best-lb-list', 'bestTitleMult', getBestOwnedTitleMultiplier(), value => value > 0 ? `x${Number(value).toFixed(2)}` : '—');
         } else if (activeRoomStep === 190) {
             renderAdvancedRoomLeaderboard('alm-magic-lb-list', 'totalMagic', s.totalMagic || s.magic || 0, value => `✨ ${formatWholeNumber(value)}`);
