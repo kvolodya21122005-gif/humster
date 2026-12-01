@@ -371,7 +371,7 @@
     const STORM_COOLDOWN_STEP_HR = 0.1; // -0.1 год
     const STORM_COOLDOWN_BASE_COST = 15000000; // 15 млн
     const STORM_COOLDOWN_COST_SCALE = 1.7;
-    const STORM_COOLDOWN_MAX_LVL = 55; // мінімальна перезарядка 0.5 год
+    const STORM_COOLDOWN_MAX_LVL = 40; // мінімальна перезарядка 0.5 год
 
     const STORM_BASE_SPAWN_SEC = 0.08; // 0.08 сек
     const STORM_SPAWN_STEP_SEC = 0.005; // -0.005 сек
