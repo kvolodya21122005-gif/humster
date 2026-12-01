@@ -524,14 +524,14 @@
 
     const MAGIC_PARTICLE_MAX = 3;
     const MAGIC_SPAWN_INTERVALS = [
-        { min: 80, sec: 0.1 }, { min: 70, sec: 0.15 }, { min: 60, sec: 0.2 },
-        { min: 50, sec: 0.25 }, { min: 40, sec: 0.3 }, { min: 30, sec: 0.35 },
-        { min: 25, sec: 0.4 }, { min: 20, sec: 0.45 }, { min: 18, sec: 0.5 },
-        { min: 16, sec: 0.55 }, { min: 14, sec: 0.6 }, { min: 12, sec: 0.7 },
-        { min: 10, sec: 0.8 }, { min: 8, sec: 1.0 }, { min: 7, sec: 1.2 },
-        { min: 6, sec: 1.4 }, { min: 5, sec: 1.6 }, { min: 4, sec: 1.8 },
-        { min: 3, sec: 2.0 }, { min: 2, sec: 2.5 }, { min: 1, sec: 4.0 },
-        { min: 0, sec: 10.0 }
+        { min: 80, sec: 0.05 }, { min: 70, sec: 0.08 }, { min: 60, sec: 0.11 },
+        { min: 50, sec: 0.14 }, { min: 40, sec: 0.17 }, { min: 30, sec: 0.2 },
+        { min: 25, sec: 0.23 }, { min: 20, sec: 0.25 }, { min: 18, sec: 0.27 },
+        { min: 16, sec: 0.3 }, { min: 14, sec: 0.33 }, { min: 12, sec: 0.35 },
+        { min: 10, sec: 0.37 }, { min: 8, sec: 0.4 }, { min: 7, sec: 0.43 },
+        { min: 6, sec: 0.46 }, { min: 5, sec: 0.5 }, { min: 4, sec: 0.6 },
+        { min: 3, sec: 0.8 }, { min: 2, sec: 1 }, { min: 1, sec: 1.5 },
+        { min: 0, sec: 2.5 }
     ];
     const MAGIC_MULT_BASE_COST = 150;
     const MAGIC_LARP_BASE_COST = 1000;
