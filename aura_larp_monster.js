@@ -218,20 +218,60 @@
         { step: 208, mult: 1360.0, cost: 2200000000000000 },
         { step: 209, mult: 1380.0, cost: 2900000000000000 },
         { step: 210, mult: 1400.0, cost: 3500000000000000 },
-        { step: 211, mult: 1420.0, cost: 3900000000000000 },
-        { step: 212, mult: 1440.0, cost: 4600000000000000 },
-        { step: 213, mult: 1460.0, cost: 5400000000000000 },
-        { step: 214, mult: 1480.0, cost: 6200000000000000 },
-        { step: 215, mult: 1500.0, cost: 7400000000000000 },
-        { step: 216, mult: 1520.0, cost: 8800000000000000 },
-        { step: 217, mult: 1540.0, cost: 9100000000000000 },
-        { step: 218, mult: 1560.0, cost: 9600000000000000 },
-        { step: 219, mult: 1580.0, cost: 10500000000000000 },
-        { step: 220, mult: 1600.0, cost: 12000000000000000 }
+        { step: 211, mult: 1420.0, cost: 4200000000000000 },
+        { step: 212, mult: 1440.0, cost: 5800000000000000 },
+        { step: 213, mult: 1460.0, cost: 7000000000000000 },
+        { step: 214, mult: 1480.0, cost: 8500000000000000 },
+        { step: 215, mult: 1500.0, cost: 10000000000000000 },
+        { step: 216, mult: 1520.0, cost: 12000000000000000 },
+        { step: 217, mult: 1540.0, cost: 14500000000000000 },
+        { step: 218, mult: 1560.0, cost: 16500000000000000 },
+        { step: 219, mult: 1580.0, cost: 19000000000000000 },
+        { step: 220, mult: 1600.0, cost: 21500000000000000 },
+        { step: 221, mult: 1640.0, cost: 12700000000000000 },
+        { step: 222, mult: 1680.0, cost: 13200000000000000 },
+        { step: 223, mult: 1720.0, cost: 13900000000000000 },
+        { step: 224, mult: 1760.0, cost: 14700000000000000 },
+        { step: 225, mult: 1800.0, cost: 15500000000000000 },
+        { step: 226, mult: 1840.0, cost: 16600000000000000 },
+        { step: 227, mult: 1880.0, cost: 17100000000000000 },
+        { step: 228, mult: 1920.0, cost: 17500000000000000 },
+        { step: 229, mult: 1960.0, cost: 18200000000000000 },
+        { step: 230, mult: 2000.0, cost: 19000000000000000 },
+        { step: 231, mult: 2040.0, cost: 19300000000000000 },
+        { step: 232, mult: 2080.0, cost: 19700000000000000 },
+        { step: 233, mult: 2120.0, cost: 20300000000000000 },
+        { step: 234, mult: 2160.0, cost: 20800000000000000 },
+        { step: 235, mult: 2200.0, cost: 21500000000000000 },
+        { step: 236, mult: 2240.0, cost: 22000000000000000 },
+        { step: 237, mult: 2280.0, cost: 23400000000000000 },
+        { step: 238, mult: 2320.0, cost: 24600000000000000 },
+        { step: 239, mult: 2360.0, cost: 26200000000000000 },
+        { step: 240, mult: 2400.0, cost: 28000000000000000 },
+        { step: 241, mult: 2440.0, cost: 29500000000000000 },
+        { step: 242, mult: 2480.0, cost: 31000000000000000 },
+        { step: 243, mult: 2520.0, cost: 33000000000000000 },
+        { step: 244, mult: 2560.0, cost: 35000000000000000 },
+        { step: 245, mult: 2600.0, cost: 38000000000000000 },
+        { step: 246, mult: 2640.0, cost: 40000000000000000 },
+        { step: 247, mult: 2680.0, cost: 43000000000000000 },
+        { step: 248, mult: 2720.0, cost: 46000000000000000 },
+        { step: 249, mult: 2760.0, cost: 48000000000000000 },
+        { step: 250, mult: 2800.0, cost: 50000000000000000 },
+        { step: 251, mult: 2840.0, cost: 54000000000000000 },
+        { step: 252, mult: 2880.0, cost: 58000000000000000 },
+        { step: 253, mult: 2920.0, cost: 61000000000000000 },
+        { step: 254, mult: 2960.0, cost: 64000000000000000 },
+        { step: 255, mult: 3000.0, cost: 67000000000000000 },
+        { step: 256, mult: 3040.0, cost: 71000000000000000 },
+        { step: 257, mult: 3080.0, cost: 75000000000000000 },
+        { step: 258, mult: 3120.0, cost: 78000000000000000 },
+        { step: 259, mult: 3160.0, cost: 82000000000000000 },
+        { step: 260, mult: 3200.0, cost: 85000000000000000 }
     ];
 
-    const MAX_STEP = STAIRS_CONFIG.length; // 220 (сходинки 201–220 уже є в конфігурації)
-    const ROOM_STEPS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220];
+    const MAX_STEP = STAIRS_CONFIG.length; // 260 сходинок
+    const ROOM_STEPS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260];
 
     // Кімната 10 сходинки
     const ROOM_BASE_COST = 10;
@@ -278,7 +318,7 @@
     // Кімната 40 сходинки (Швидкість пересування та Офлайн-фарм)
     const SPEED_UPG_BASE_COST = 100;
     const SPEED_UPG_COST_SCALE = 1.2;
-    const SPEED_UPG_STEP_PCT = 1; // +1% швидкості за рівень
+    const SPEED_UPG_STEP_PCT = 2; // +2% швидкості за рівень
 
     const OFFLINE_UPG_BASE_COST = 200;
     const OFFLINE_UPG_COST_SCALE = 1.25;
@@ -288,7 +328,7 @@
     // Кімната 50 сходинки (Моб Бойова Квочка Ряба + Когут + Золотий Когут)
     const CHICKEN_MOB_NAME = 'Бойова Квочка Ряба';
     const CHICKEN_MAX_HP = 1000;
-    const ROOSTER_MAX_HP = 15000;
+    const ROOSTER_MAX_HP = 100000;
     const CHICKEN_BASE_CLICK_DAMAGE = 10;
     const CHICKEN_BASE_FEATHER_DROP = 10;
     const CHICKEN_BASE_RESPAWN_SEC = 300; // 5 хвилин
@@ -343,7 +383,16 @@
         { level: 13, icon: '🍓', name: 'Полуниця' },
         { level: 14, icon: '🍑', name: 'Персик' },
         { level: 15, icon: '🍍', name: 'Ананас' },
-        { level: 16, icon: '🍉', name: 'Кавун' }
+        { level: 16, icon: '🍉', name: 'Кавун' },
+        { level: 17, icon: '🥝', name: 'Ківі' },
+        { level: 18, icon: '🍒', name: 'Черешня' },
+        { level: 19, icon: '🐉', name: 'Драконів фрукт' },
+        { level: 20, icon: '🥥', name: 'Кокос' },
+        { level: 21, icon: '🥭', name: 'Манго' },
+        { level: 22, icon: '🍋', name: 'Лимон' },
+        { level: 23, icon: '🫐', name: 'Чорниця' },
+        { level: 24, icon: '🍈', name: 'Диня' },
+        { level: 25, icon: '🍍', name: 'Золотий ананас' }
     ];
 
     const VITAMIN_MULT_BASE_COST = 15;
@@ -371,7 +420,7 @@
     const STORM_COOLDOWN_STEP_HR = 0.1; // -0.1 год
     const STORM_COOLDOWN_BASE_COST = 15000000; // 15 млн
     const STORM_COOLDOWN_COST_SCALE = 1.7;
-    const STORM_COOLDOWN_MAX_LVL = 40; // мінімальна перезарядка 0.5 год
+    const STORM_COOLDOWN_MAX_LVL = 55; // мінімальна перезарядка 0.5 год
 
     const STORM_BASE_SPAWN_SEC = 0.08; // 0.08 сек
     const STORM_SPAWN_STEP_SEC = 0.005; // -0.005 сек
@@ -516,36 +565,38 @@
     const RECYCLE_COOLDOWN_MS = 20000;
 
     const CRAFT_RECIPES = [
-        { id: 'rubberAccelerators', name: 'Гумові прискорювачі', icon: '🥾', materialCost: 30, craftSec: 2 * 3600, desc: 'Постійно прискорюють рух сходами у x1.25', effect: 'step x1.25' },
+        { id: 'rubberAccelerators', name: 'Гумові прискорювачі', icon: '🥾', materialCost: 30, craftSec: 2 * 3600, desc: 'Постійно прискорюють рух сходами у x1.4', effect: 'step x1.4' },
         { id: 'drillInstallation', name: 'Бурова установка', icon: '🚜', materialCost: 75, craftSec: 4 * 3600, desc: 'Знаряддя для 120 кімнати: 2 000 каменю × множник, КД 40 хв', effect: '2000 stone / 40 min' },
-        { id: 'windBoots', name: 'Капці Вітряного Вихору', icon: '🌪️', materialCost: 150, craftSec: 8 * 3600, requires: ['rubberAccelerators'], desc: 'Замінюють ефект Гумових прискорювачів: постійне прискорення руху сходами у x1.5', effect: 'step x1.5' },
+        { id: 'windBoots', name: 'Капці Вітряного Вихору', icon: '🌪️', materialCost: 150, craftSec: 8 * 3600, requires: ['rubberAccelerators'], desc: 'Замінюють ефект Гумових прискорювачів: постійне прискорення руху сходами у x2', effect: 'step x2' },
         { id: 'giantDeepDrill', name: 'Глибинний бур-гігант', icon: '🛠️', materialCost: 500, craftSec: 10 * 3600, desc: 'Знаряддя для 120 кімнати: 5 000 каменю × множник, КД 4 год', effect: '5000 stone / 4 hr' }
     ];
 
     const MAGIC_PARTICLE_MAX = 3;
     const MAGIC_SPAWN_INTERVALS = [
-        { min: 80, sec: 0.05 }, { min: 70, sec: 0.08 }, { min: 60, sec: 0.11 },
-        { min: 50, sec: 0.14 }, { min: 40, sec: 0.17 }, { min: 30, sec: 0.2 },
-        { min: 25, sec: 0.23 }, { min: 20, sec: 0.25 }, { min: 18, sec: 0.27 },
-        { min: 16, sec: 0.3 }, { min: 14, sec: 0.33 }, { min: 12, sec: 0.35 },
-        { min: 10, sec: 0.37 }, { min: 8, sec: 0.4 }, { min: 7, sec: 0.43 },
-        { min: 6, sec: 0.46 }, { min: 5, sec: 0.5 }, { min: 4, sec: 0.6 },
-        { min: 3, sec: 0.8 }, { min: 2, sec: 1 }, { min: 1, sec: 1.5 },
-        { min: 0, sec: 2.5 }
+        { min: 80, sec: 0.1 }, { min: 70, sec: 0.15 }, { min: 60, sec: 0.2 },
+        { min: 50, sec: 0.25 }, { min: 40, sec: 0.3 }, { min: 30, sec: 0.35 },
+        { min: 25, sec: 0.4 }, { min: 20, sec: 0.45 }, { min: 18, sec: 0.5 },
+        { min: 16, sec: 0.55 }, { min: 14, sec: 0.6 }, { min: 12, sec: 0.7 },
+        { min: 10, sec: 0.8 }, { min: 8, sec: 1.0 }, { min: 7, sec: 1.2 },
+        { min: 6, sec: 1.4 }, { min: 5, sec: 1.6 }, { min: 4, sec: 1.8 },
+        { min: 3, sec: 2.0 }, { min: 2, sec: 2.5 }, { min: 1, sec: 4.0 },
+        { min: 0, sec: 10.0 }
     ];
     const MAGIC_MULT_BASE_COST = 150;
     const MAGIC_LARP_BASE_COST = 1000;
 
-    const POTION_LEVEL_THRESHOLDS = [0, 0, 2, 6, 15, 30, 50, 75];
+    const POTION_EFFECT_DURATION_SEC = 45 * 60;
+    const POTION_LEVEL_THRESHOLDS = [0, 0, 2, 6, 15, 30, 50, 75, 100];
     const POTION_CONFIG = [
-        { id: 'larp', name: 'Множник ларпів', icon: '👾', cost: 12000, brewSec: 600, requiredLvl: 1, effectKey: 'larp', mult: 2, durationSec: 1800, effectText: 'x2 ларпи на 30 хв' },
-        { id: 'snow', name: 'Множник сніжинок', icon: '❄️', cost: 14000, brewSec: 600, requiredLvl: 2, effectKey: 'snow', mult: 1.5, durationSec: 1800, effectText: 'x1.5 сніжинки на 30 хв' },
-        { id: 'trash', name: 'Множник сміття', icon: '🗑️', cost: 16000, brewSec: 600, requiredLvl: 3, effectKey: 'trash', mult: 1.5, durationSec: 1800, effectText: 'x1.5 сміття на 30 хв' },
-        { id: 'magicConcentration', name: 'Концентрація магії', icon: '🔮', cost: 18000, brewSec: 600, requiredLvl: 3, effectKey: 'magicConcentration', mult: 2, durationSec: 1800, effectText: 'Відновлення концентрації магії x2 на 30 хв' },
-        { id: 'runner', name: 'Бігун', icon: '🏃', cost: 22000, brewSec: 600, requiredLvl: 4, effectKey: 'runner', mult: 2, durationSec: 1800, effectText: 'x2 швидкість сходами на 30 хв' },
-        { id: 'feather', name: 'Множник пір’я', icon: '🪶', cost: 24000, brewSec: 600, requiredLvl: 5, effectKey: 'feather', mult: 1.5, durationSec: 1800, effectText: 'x1.5 пір’я на 30 хв' },
-        { id: 'highestStep', name: 'Концентрація', icon: '🪜', cost: 28000, brewSec: 600, requiredLvl: 6, effectKey: 'highestStep', mult: 1, durationSec: 7200, effectText: 'Дохід за найвищою відкритою сходинкою на 2 год' },
-        { id: 'vitamins', name: 'Множник вітамінів', icon: '💊', cost: 32000, brewSec: 600, requiredLvl: 7, effectKey: 'vitamins', mult: 1.5, durationSec: 1800, effectText: 'x1.5 вітаміни на 30 хв' }
+        { id: 'larp', name: 'Множник ларпів', icon: '👾', cost: 12000, brewSec: 600, requiredLvl: 1, effectKey: 'larp', mult: 2, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x2 ларпи на 45 хв' },
+        { id: 'snow', name: 'Множник сніжинок', icon: '❄️', cost: 14000, brewSec: 600, requiredLvl: 2, effectKey: 'snow', mult: 1.5, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x1.5 сніжинки на 45 хв' },
+        { id: 'trash', name: 'Множник сміття', icon: '🗑️', cost: 16000, brewSec: 600, requiredLvl: 3, effectKey: 'trash', mult: 1.5, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x1.5 сміття на 45 хв' },
+        { id: 'magicConcentration', name: 'Концентрація магії', icon: '🔮', cost: 18000, brewSec: 600, requiredLvl: 3, effectKey: 'magicConcentration', mult: 2, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'Відновлення концентрації магії x2 на 45 хв' },
+        { id: 'runner', name: 'Бігун', icon: '🏃', cost: 22000, brewSec: 600, requiredLvl: 4, effectKey: 'runner', mult: 2, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x2 швидкість сходами на 45 хв' },
+        { id: 'feather', name: 'Множник пір’я', icon: '🪶', cost: 24000, brewSec: 600, requiredLvl: 5, effectKey: 'feather', mult: 1.5, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x1.5 пір’я на 45 хв' },
+        { id: 'highestStep', name: 'Концентрація', icon: '🪜', cost: 28000, brewSec: 600, requiredLvl: 6, effectKey: 'highestStep', mult: 1, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'Дохід за найвищою відкритою сходинкою на 45 хв' },
+        { id: 'vitamins', name: 'Множник вітамінів', icon: '💊', cost: 32000, brewSec: 600, requiredLvl: 7, effectKey: 'vitamins', mult: 1.5, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x1.5 вітаміни на 45 хв' },
+        { id: 'fish', name: 'Множник риби', icon: '🐟', cost: 38000, brewSec: 600, requiredLvl: 8, effectKey: 'fish', mult: 1.5, durationSec: POTION_EFFECT_DURATION_SEC, effectText: 'x1.5 риби на 45 хв' }
     ];
 
     const ACHIEVEMENT_CONFIG = [
@@ -554,7 +605,10 @@
         { id: 'feathers', name: 'Пір’я', icon: '🪶', stat: 'totalFeathers', tiers: [{ value: 25000, mult: 1.1 }, { value: 200000, mult: 1.2 }, { value: 1000000, mult: 1.3 }] },
         { id: 'vitamins', name: 'Вітаміни', icon: '💊', stat: 'totalVitamins', tiers: [{ value: 500000, mult: 1.1 }, { value: 2000000, mult: 1.2 }, { value: 10000000, mult: 1.3 }] },
         { id: 'stone', name: 'Камінь', icon: '🪨', stat: 'totalStone', tiers: [{ value: 10000000, mult: 1.1 }, { value: 40000000, mult: 1.2 }, { value: 150000000, mult: 1.3 }] },
-        { id: 'orangutanHeads', name: 'Голови орангутанга', icon: '🦧', stat: 'totalOrangutanHeads', tiers: [{ value: 5, mult: 1.1 }, { value: 25, mult: 1.2 }, { value: 100, mult: 1.3 }] }
+        { id: 'orangutanHeads', name: 'Голови орангутанга', icon: '🦧', stat: 'totalOrangutanHeads', tiers: [{ value: 5, mult: 1.1 }, { value: 25, mult: 1.2 }, { value: 100, mult: 1.3 }] },
+        { id: 'titles', name: 'Відкриті титули', icon: '🎖️', stat: 'titleOpenedTotal', tiers: [{ value: 30000, mult: 1.1 }, { value: 200000, mult: 1.2 }, { value: 1000000, mult: 1.3 }] },
+        { id: 'magic', name: 'Добута магія', icon: '✨', stat: 'totalMagic', tiers: [{ value: 2000000, mult: 1.1 }, { value: 8000000, mult: 1.2 }, { value: 20000000, mult: 1.3 }] },
+        { id: 'fish', name: 'Добута риба', icon: '🐟', stat: 'totalFish', tiers: [{ value: 150000, mult: 1.1 }, { value: 500000, mult: 1.2 }, { value: 1500000, mult: 1.3 }] }
     ];
 
     const FISH_CONFIG = [
@@ -701,6 +755,8 @@
             chickenRespawnEndMs: null,
             room50MobType: 'chicken', // 'chicken' | 'rooster' | 'golden_rooster'
             roostersKilled: 0,
+            goldenRoostersKilled: 0,
+            orangutanKills: 0,
             // Кімната 60 (Шанси золотих і смарагдових сніжинок та сміття)
             goldSnowLvl: 0,
             emeraldSnowLvl: 0,
@@ -778,6 +834,7 @@
             titleOpenedTotal: 0,
             // Кімната 180 — перероблений матеріал і крафт
             recycledMaterial: 0,
+            totalRecycledMaterial: 0,
             recycleCooldownEndMs: null,
             craftingItemId: null,
             craftingEndMs: null,
@@ -796,7 +853,7 @@
             potionBrewQueue: [], // оплачені зілля, що очікують своєї черги
             potionInventory: {},
             potionsBrewedTotal: 0,
-            potionEffects: { larp: 0, snow: 0, trash: 0, magicConcentration: 0, runner: 0, feather: 0, highestStep: 0, vitamins: 0 },
+            potionEffects: { larp: 0, snow: 0, trash: 0, magicConcentration: 0, runner: 0, feather: 0, highestStep: 0, vitamins: 0, fish: 0 },
             // Кімната 220 — риболовля
             fish: 0,
             totalFish: 0,
@@ -863,6 +920,8 @@
         nonNegative('titleOpenRemainingSec');
         nonNegative('titleOpenedTotal');
         nonNegative('recycledMaterial');
+        nonNegative('totalRecycledMaterial', Number(s.recycledMaterial) || 0);
+        if (s.totalRecycledMaterial < s.recycledMaterial) s.totalRecycledMaterial = s.recycledMaterial;
         nonNegative('magic');
         nonNegative('totalMagic');
         nonNegative('magicMultLvl');
@@ -917,7 +976,7 @@
         s.potionInventory = s.potionInventory && typeof s.potionInventory === 'object' ? s.potionInventory : {};
         POTION_CONFIG.forEach(p => { s.potionInventory[p.id] = Math.max(0, Math.floor(Number(s.potionInventory[p.id]) || 0)); });
         s.potionBrewQueue = Array.isArray(s.potionBrewQueue)
-            ? s.potionBrewQueue.filter(id => POTION_CONFIG.some(p => p.id === id)).slice(0, 6)
+            ? s.potionBrewQueue.filter(id => POTION_CONFIG.some(p => p.id === id)).slice(0, 7)
             : [];
         if (!POTION_CONFIG.some(p => p.id === s.potionBrewId)) s.potionBrewId = null;
         const brewEnd = Number(s.potionBrewEndMs);
@@ -933,8 +992,9 @@
                 : (activePotion ? activePotion.brewSec : null);
         }
         s.potionEffects = s.potionEffects && typeof s.potionEffects === 'object' ? s.potionEffects : {};
-        ['larp', 'snow', 'trash', 'magicConcentration', 'runner', 'feather', 'highestStep', 'vitamins'].forEach(key => {
-            s.potionEffects[key] = Math.max(0, Number(s.potionEffects[key]) || 0);
+        ['larp', 'snow', 'trash', 'magicConcentration', 'runner', 'feather', 'highestStep', 'vitamins', 'fish'].forEach(key => {
+            // Обмежуємо старі активні ефекти новою спільною тривалістю 45 хв.
+            s.potionEffects[key] = Math.min(POTION_EFFECT_DURATION_SEC, Math.max(0, Number(s.potionEffects[key]) || 0));
         });
 
         if (!['idle', 'waiting', 'bite'].includes(s.fishingPhase)) s.fishingPhase = 'idle';
@@ -1047,7 +1107,7 @@
             s.savedMergeItems = [];
         } else {
             s.savedMergeItems = s.savedMergeItems
-                .filter(it => it && typeof it.xPct === 'number' && typeof it.yPct === 'number' && typeof it.level === 'number' && it.level >= 1 && it.level <= MERGE_HIERARCHY.length)
+                .filter(it => it && typeof it.xPct === 'number' && typeof it.yPct === 'number' && typeof it.level === 'number' && it.level >= 1 && it.level <= 999)
                 .slice(0, MAX_MERGE_ITEMS);
         }
 
@@ -1338,6 +1398,7 @@
             yPct: it.yPct,
             level: it.level
         }));
+        s.savedMergeItems230 = activeMergeItems230.map(it => ({ xPct: it.xPct, yPct: it.yPct, level: it.level }));
 
         if (isGlobalTimeVerified) {
             s.lastGlobalTime = Date.now() + globalTimeOffsetMs;
@@ -1756,7 +1817,7 @@
         const s = initAuraLarpMonsterState();
         const bonusPct = (s.stepSpeedLvl || 0) * SPEED_UPG_STEP_PCT;
         const owned = s.ownedCrafts || {};
-        const craftMult = (owned.windBoots ? 1.5 : (owned.rubberAccelerators ? 1.25 : 1));
+        const craftMult = (owned.windBoots ? 2 : (owned.rubberAccelerators ? 1.4 : 1));
         const potionMult = includeTemporaryPotions && s.potionEffects && s.potionEffects.runner > 0 ? 2 : 1;
         return Number((1.0 * (1 + bonusPct / 100) * craftMult * potionMult).toFixed(2));
     }
@@ -1765,7 +1826,7 @@
         const s = initAuraLarpMonsterState();
         const nextBonusPct = ((s.stepSpeedLvl || 0) + 1) * SPEED_UPG_STEP_PCT;
         const owned = s.ownedCrafts || {};
-        const craftMult = (owned.windBoots ? 1.5 : (owned.rubberAccelerators ? 1.25 : 1));
+        const craftMult = (owned.windBoots ? 2 : (owned.rubberAccelerators ? 1.4 : 1));
         const potionMult = s.potionEffects && s.potionEffects.runner > 0 ? 2 : 1;
         return Number(((1 + nextBonusPct / 100) * craftMult * potionMult).toFixed(2));
     }
@@ -2437,13 +2498,13 @@
     function getPotionLevel() {
         const total = initAuraLarpMonsterState().potionsBrewedTotal || 0;
         let level = 1;
-        for (let lvl = 2; lvl <= 7; lvl++) if (total >= POTION_LEVEL_THRESHOLDS[lvl]) level = lvl;
+        for (let lvl = 2; lvl <= 8; lvl++) if (total >= POTION_LEVEL_THRESHOLDS[lvl]) level = lvl;
         return level;
     }
 
-    // Рівень 1: лише активне варіння; Lv.2–7 відкривають відповідно 1–6 місць у черзі.
+    // Рівень 1: лише активне варіння; Lv.2–8 відкривають відповідно 1–7 місць у черзі.
     function getPotionQueueCapacity() {
-        return Math.max(0, Math.min(6, getPotionLevel() - 1));
+        return Math.max(0, Math.min(7, getPotionLevel() - 1));
     }
 
     function startPotionBrew(s, potionId, now) {
@@ -2521,7 +2582,8 @@
         const fishLarpMult = getFishLarpMultiplier();
         const achievementMult = getAchievementBonusMultiplier();
         const potionLarpMult = (initAuraLarpMonsterState().potionEffects || {}).larp > 0 ? 2 : 1;
-        return Number((stairMult * roomMult * snowLarpMult * trashLarpMult * featherLarpMult * mergeLarpMult * stoneLarpMult * fireSnowLarpMult * orangutanLarpMult * titleMult * magicLarpMult * fishLarpMult * achievementMult * potionLarpMult).toFixed(4));
+        const addedLarpMult = getAddedLarpMultiplier();
+        return Number((stairMult * roomMult * snowLarpMult * trashLarpMult * featherLarpMult * mergeLarpMult * stoneLarpMult * fireSnowLarpMult * orangutanLarpMult * titleMult * magicLarpMult * fishLarpMult * achievementMult * potionLarpMult * addedLarpMult).toFixed(4));
     }
 
     function getLarpPerSecond() {
@@ -2544,7 +2606,8 @@
         const fishLarpMult = getFishLarpMultiplier();
         const achievementMult = getAchievementBonusMultiplier();
         const potionLarpMult = includeTemporaryPotions && (initAuraLarpMonsterState().potionEffects || {}).larp > 0 ? 2 : 1;
-        return Number((highestStairMult * roomMult * snowLarpMult * trashLarpMult * featherLarpMult * mergeLarpMult * stoneLarpMult * fireSnowLarpMult * orangutanLarpMult * titleMult * magicLarpMult * fishLarpMult * achievementMult * potionLarpMult).toFixed(4));
+        const addedLarpMult = getAddedLarpMultiplier();
+        return Number((highestStairMult * roomMult * snowLarpMult * trashLarpMult * featherLarpMult * mergeLarpMult * stoneLarpMult * fireSnowLarpMult * orangutanLarpMult * titleMult * magicLarpMult * fishLarpMult * achievementMult * potionLarpMult * addedLarpMult).toFixed(4));
     }
 
     function getHighestStepLarpPerSecond(includeTemporaryPotions = true) {
@@ -2799,6 +2862,8 @@
                 totalMagic: Math.floor(s.totalMagic || s.magic || 0),
                 totalPotionsBrewed: Math.floor(s.potionsBrewedTotal || 0),
                 totalFish: Math.floor(s.totalFish || s.fish || 0),
+                totalMiceCollected: Math.floor(s.totalMiceCollected || 0),
+                totalQuestTokensCollected: Math.floor(s.totalQuestTokensCollected || 0),
                 rarestFishId: rarestCaughtFish ? rarestCaughtFish.id : null,
                 rarestFishName: rarestCaughtFish ? rarestCaughtFish.name : null,
                 rarestFishIcon: rarestCaughtFish ? rarestCaughtFish.icon : null,
@@ -3033,7 +3098,10 @@
 
     function renderVitaminLeaderboardList() {
         const s = initAuraLarpMonsterState();
-        renderSideResourceLeaderboard('alm-vitamin-lb-list', 'totalVitamins', '💊', s.totalVitamins || s.vitamins || 0);
+        const total = s.totalVitamins || s.vitamins || 0;
+        // Один і той самий загальний рейтинг вітамінів показується в кімнатах 70 та 230.
+        renderSideResourceLeaderboard('alm-vitamin-lb-list', 'totalVitamins', '💊', total);
+        renderSideResourceLeaderboard('alm-vitamin-lb-list-230', 'totalVitamins', '💊', total);
     }
 
     function renderStoneLeaderboardList() {
@@ -3901,6 +3969,7 @@
         const droppedHeads = Math.round(1 * getOrangutanHeadMultiplier());
         s.orangutanHeads = Number((s.orangutanHeads + droppedHeads).toFixed(4));
         s.totalOrangutanHeads = Number((s.totalOrangutanHeads + droppedHeads).toFixed(4));
+        s.orangutanKills = (s.orangutanKills || 0) + 1;
         s.orangutanRespawnEndMs = getCurrentNowMs() + getOrangutanRespawnDurationSec() * 1000;
         activeOrangutanButtons = [];
         orangutanBtnSpawnAccumSec = 0;
@@ -4199,6 +4268,7 @@
             if (mobCfg.type === 'rooster' || mobCfg.type === 'golden_rooster') {
                 s.roostersKilled = (s.roostersKilled || 0) + 1;
             }
+            if (mobCfg.type === 'golden_rooster') s.goldenRoostersKilled = (s.goldenRoostersKilled || 0) + 1;
             s.chickenRespawnEndMs = getCurrentNowMs() + getChickenRespawnDurationSec() * 1000;
 
             if (arenaEl) {
@@ -4812,8 +4882,10 @@
     // ЗОНА ОБ'ЄДНАННЯ ОВОЧІВ ТА ФРУКТІВ (70 СХОДИНКА — ВІТАМІНИ)
     // ------------------------------------------
     function getMergeMetaByLevel(lvl) {
-        const idx = Math.min(MERGE_HIERARCHY.length - 1, Math.max(0, (lvl || 1) - 1));
-        return MERGE_HIERARCHY[idx];
+        const numericLevel = Math.max(1, Math.floor(Number(lvl) || 1));
+        const idx = Math.min(MERGE_HIERARCHY.length - 1, numericLevel - 1);
+        const base = MERGE_HIERARCHY[idx];
+        return numericLevel <= MERGE_HIERARCHY.length ? base : { level: numericLevel, icon: base.icon, name: `Реліквія ${numericLevel}` };
     }
 
     function getVitaminRewardForMerge(resultingLevel) {
@@ -4871,7 +4943,7 @@
             const candidate = activeMergeItems[i];
             if (candidate.id === draggedItem.id) continue;
             if (candidate.level !== draggedItem.level) continue;
-            if (candidate.level >= MERGE_HIERARCHY.length) continue;
+            if (candidate.level >= 999) continue;
 
             const cx = zoneRect.left + (candidate.xPct / 100) * zoneRect.width;
             const cy = zoneRect.top + (candidate.yPct / 100) * zoneRect.height;
@@ -4948,7 +5020,7 @@
 
         if (matchTarget) {
             const s = initAuraLarpMonsterState();
-            const newLevel = Math.min(MERGE_HIERARCHY.length, matchTarget.level + 1);
+            const newLevel = Math.min(999, matchTarget.level + 1);
             matchTarget.level = newLevel;
 
             activeMergeItems.splice(draggedIdx, 1);
@@ -5364,7 +5436,7 @@
         }
 
         if (activeLarpSubTab === 'room') {
-            if ([170, 180, 190, 200, 210, 220].includes(activeRoomStep)) {
+            if ([170, 180, 190, 200, 210, 220, 230, 240, 250, 260].includes(activeRoomStep)) {
                 updateAdvancedRoomDynamicHud();
             } else if (activeRoomStep === 10) {
                 const roomBuyBtn = document.getElementById('alm-room-buy-btn');
@@ -5874,7 +5946,7 @@
         }
 
         if (step === 190) {
-            const particles = activeMagicParticles.map(item => `<div class="alm-magic-particle" data-magic-id="${item.id}" style="left:${item.xPct}%;top:${item.yPct}%;">✦</div>`).join('');
+            const particles = activeMagicParticles.map(item => `<div class="alm-magic-particle ${item.isLarge ? 'large' : ''}" data-magic-id="${item.id}" title="${item.isLarge ? 'Велика частинка — x5 магії' : 'Частинка магії'}" style="left:${item.xPct}%;top:${item.yPct}%;">✦</div>`).join('');
             return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">✨ Кімната 190 — Джерело магії</div>
                 <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">✨ Магія <b id="alm-magic-balance">${formatWholeNumber(s.magic)}</b></div><div class="alm-advanced-stat">📚 Зібрано всього <b id="alm-magic-total">${formatWholeNumber(s.totalMagic)}</b></div><div class="alm-advanced-stat">🔮 Концентрація <b id="alm-magic-concentration">${s.magicConcentration.toFixed(1)}%</b></div></div>
                 <div class="alm-advanced-card ${canAct ? '' : 'dimmed'}"><div class="alm-side-panel-title">🪄 Зона збирання частинок</div><div class="alm-advanced-muted">Клікайте по частинках або проводьте курсором/пальцем. Одночасно з’являється до 3 частинок; кожна дає ${formatWholeNumber(getMagicMultiplier())} магії.</div><div id="alm-magic-zone" class="alm-magic-zone ${canAct ? '' : 'disabled-zone'}"><div class="alm-magic-zone-top">Частинки: <b id="alm-magic-particle-count">${activeMagicParticles.length}/3</b></div>${particles}<div class="alm-magic-zone-hint">${canAct ? 'Збирайте ✦, доки вони не зникли!' : 'Підійдіть на 190 сходинку'}</div></div></div>
@@ -5906,8 +5978,8 @@
                 return `<div class="alm-advanced-recipe"><div class="alm-advanced-recipe-icon">${p.icon}</div><div class="alm-advanced-recipe-body"><b>${p.name}</b><div class="alm-advanced-muted">${p.effectText}</div><div class="alm-advanced-recipe-meta">${p.cost.toLocaleString('uk-UA')} магії • ${formatAdvancedDuration(brewDurationSec)} • Потрібен рівень ${p.requiredLvl} • У запасі: ${count}</div>${locked ? `<div class="alm-advanced-warning">🔒 Потрібен ${p.requiredLvl} рівень зіллєваріння</div>` : ''}</div><div class="alm-advanced-recipe-actions"><button class="alm-advanced-primary" onclick="window.brewAuraLarpPotion('${p.id}')" ${canBrew ? '' : 'disabled'}>${actionLabel}</button><button class="alm-advanced-secondary" onclick="window.useAuraLarpPotion('${p.id}')" ${canAct && count > 0 ? '' : 'disabled'}>Використати (${count})</button></div></div>`;
             }).join('');
             return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">🧪 Кімната 200 — Алхімічна майстерня</div>
-                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">✨ Магія <b id="alm-potion-magic">${formatWholeNumber(s.magic)}</b></div><div class="alm-advanced-stat">🧪 Зварено <b id="alm-potions-total">${formatWholeNumber(s.potionsBrewedTotal)}</b></div><div class="alm-advanced-stat">📖 Рівень <b id="alm-potion-level">${level}/7</b></div></div>
-                <div class="alm-advanced-card"><div class="alm-side-panel-title">⚗️ Варіння зілля</div>${brew ? `<div class="alm-advanced-craft-progress"><b>${brew.icon} ${brew.name}</b><div class="alm-advanced-progress"><div id="alm-potion-brew-progress" style="width:${Math.max(0, Math.min(100, (1 - brewLeft / activeBrewDuration) * 100))}%"></div></div><span id="alm-potion-brew-timer">Залишилось: ${formatAdvancedDuration(brewLeft)}</span></div>` : '<div class="alm-advanced-muted">Зараз зілля не вариться.</div>'}<div class="alm-advanced-muted" style="margin-top:8px;">Черга: <b>${potionQueue.length}/${potionQueueCapacity}</b> додаткових зіль (рівень ${level} відкриває ${potionQueueCapacity} місць).</div><div style="margin-top:6px;">${queuedPotionsHtml}</div><div class="alm-advanced-muted" style="margin-top:8px;">Досвід: кожне завершене зілля додає 1. Рівні: 2 зілля → Lv.2; 6 → Lv.3; 15 → Lv.4; 30 → Lv.5; 50 → Lv.6; 75 → Lv.7.</div></div>
+                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">✨ Магія <b id="alm-potion-magic">${formatWholeNumber(s.magic)}</b></div><div class="alm-advanced-stat">🧪 Зварено <b id="alm-potions-total">${formatWholeNumber(s.potionsBrewedTotal)}</b></div><div class="alm-advanced-stat">📖 Рівень <b id="alm-potion-level">${level}/8</b></div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">⚗️ Варіння зілля</div>${brew ? `<div class="alm-advanced-craft-progress"><b>${brew.icon} ${brew.name}</b><div class="alm-advanced-progress"><div id="alm-potion-brew-progress" style="width:${Math.max(0, Math.min(100, (1 - brewLeft / activeBrewDuration) * 100))}%"></div></div><span id="alm-potion-brew-timer">Залишилось: ${formatAdvancedDuration(brewLeft)}</span></div>` : '<div class="alm-advanced-muted">Зараз зілля не вариться.</div>'}<div class="alm-advanced-muted" style="margin-top:8px;">Черга: <b>${potionQueue.length}/${potionQueueCapacity}</b> додаткових зіль (рівень ${level} відкриває ${potionQueueCapacity} місць).</div><div style="margin-top:6px;">${queuedPotionsHtml}</div><div class="alm-advanced-muted" style="margin-top:8px;">Досвід: кожне завершене зілля додає 1. Рівні: 2 зілля → Lv.2; 6 → Lv.3; 15 → Lv.4; 30 → Lv.5; 50 → Lv.6; 75 → Lv.7; 100 → Lv.8.</div></div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">📜 Рецепти та інвентар</div><div class="alm-advanced-recipe-list">${recipes}</div></div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">🧴 Активні ефекти (час іде, поки гра відкрита)</div>${activeEffects || '<div class="alm-advanced-muted">Немає активних зіль.</div>'}</div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за зіллєварінням</div><div id="alm-potion-lb-list" class="alm-snow-lb-list">Завантаження...</div></div>`;
@@ -5972,7 +6044,11 @@
             190: '190 сх. • ',
             200: '200 сх. • ',
             210: '210 сх. • ',
-            220: '220 сх. • '
+            220: '220 сх. • ',
+            230: '230 сх. • ',
+            240: '240 сх. • ',
+            250: '250 сх. • ',
+            260: '260 сх. • '
         };
 
         let selectorHtml = `<div class="alm-room-selector">`;
@@ -6013,7 +6089,7 @@
             `;
         }
 
-        if ([170, 180, 190, 200, 210, 220].includes(activeRoomStep)) {
+        if ([170, 180, 190, 200, 210, 220, 230, 240, 250, 260].includes(activeRoomStep)) {
             return renderAdvancedRoomHtml(activeRoomStep, selectorHtml, accessBannerHtml);
         }
 
@@ -7609,6 +7685,12 @@
                 renderFireSnowLeaderboardList();
             } else if (activeRoomStep === 150) {
                 renderOrangutanHeadLeaderboardList();
+            } else if (activeRoomStep === 230) {
+                bindRoom230MergeHandlers();
+                renderRoom230Items();
+                renderVitaminLeaderboardList();
+            } else if ([240, 250, 260].includes(activeRoomStep)) {
+                updateAddedRoomDynamicHud();
             } else if ([170, 190, 200, 220].includes(activeRoomStep)) {
                 if (activeRoomStep === 190) bindMagicZonePointerHandlers();
                 renderAdvancedRoomLeaderboards();
@@ -7892,7 +7974,13 @@
 
     function enterAuraLarpMonsterMode() {
         const s = initAuraLarpMonsterState();
+        ensureAddedContentState(s);
+        attachStateToRoot(s);
+        if (typeof window.syncFullAccountToFirebase === 'function') {
+            window.syncFullAccountToFirebase();
+        }
         injectAuraLarpStyles();
+        injectAddedRoomStyles();
         ensureAuraLarpEntryButton();
 
         const tabNav = findMainTabNav();
@@ -9046,7 +9134,9 @@
             .alm-magic-zone-top { position: absolute; z-index: 2; top: 8px; left: 10px; color: #e9d5ff; font-size: .75rem; }
             .alm-magic-zone-hint { position: absolute; bottom: 8px; left: 0; width: 100%; text-align: center; color: #c4b5fd; font-size: .7rem; pointer-events: none; }
             .alm-magic-particle { position: absolute; transform: translate(-50%,-50%); color: #e9d5ff; font-size: 1.7rem; font-weight: 900; cursor: pointer; text-shadow: 0 0 10px #a855f7,0 0 18px #38bdf8; animation: almMagicPulse 1s ease-in-out infinite alternate; padding: 6px; z-index: 3; touch-action: none; }
+            .alm-magic-particle.large { color: #fff7ad; font-size: 3.2rem; padding: 10px; z-index: 4; text-shadow: 0 0 14px #facc15,0 0 28px #fb923c,0 0 42px #c084fc; animation: almLargeMagicPulse .85s ease-in-out infinite alternate; }
             @keyframes almMagicPulse { from{transform:translate(-50%,-50%) scale(.85);filter:brightness(.8)} to{transform:translate(-50%,-50%) scale(1.25);filter:brightness(1.5)} }
+            @keyframes almLargeMagicPulse { from{transform:translate(-50%,-50%) scale(.9);filter:brightness(1.05)} to{transform:translate(-50%,-50%) scale(1.2);filter:brightness(1.65)} }
             .alm-magic-pop { position: absolute; transform: translate(-50%,-50%); color: #e9d5ff; font-weight: 900; pointer-events: none; animation: almMagicPop .8s ease-out forwards; z-index: 5; }
             @keyframes almMagicPop { to{opacity:0;transform:translate(-50%,-110px) scale(1.3)} }
             .alm-achievement-total { text-align: center; color: #fde68a; font-weight: 800; font-size: .9rem; }
@@ -9214,6 +9304,7 @@
         s.fireSnow -= RECYCLE_FIRE_SNOW_COST;
         const recycledGain = RECYCLE_MATERIAL_GAIN;
         s.recycledMaterial = (s.recycledMaterial || 0) + recycledGain;
+        s.totalRecycledMaterial = (s.totalRecycledMaterial || 0) + recycledGain;
         s.recycleCooldownEndMs = now + RECYCLE_COOLDOWN_MS;
         persistAuraLarpState(true);
         renderAuraLarpMonsterUI(false);
@@ -9257,13 +9348,15 @@
 
     function spawnMagicParticle() {
         if (activeMagicParticles.length >= MAGIC_PARTICLE_MAX) return;
-        const item = { id: nextMagicParticleId++, xPct: Number((7 + Math.random() * 86).toFixed(2)), yPct: Number((13 + Math.random() * 72).toFixed(2)) };
+        const isLarge = Math.random() < (getLargeMagicChancePct() / 100);
+        const item = { id: nextMagicParticleId++, xPct: Number((7 + Math.random() * 86).toFixed(2)), yPct: Number((13 + Math.random() * 72).toFixed(2)), isLarge };
         activeMagicParticles.push(item);
         const zone = document.getElementById('alm-magic-zone');
         if (zone) {
             const node = document.createElement('div');
-            node.className = 'alm-magic-particle';
+            node.className = `alm-magic-particle${item.isLarge ? ' large' : ''}`;
             node.dataset.magicId = String(item.id);
+            node.title = item.isLarge ? 'Велика частинка — x5 магії' : 'Частинка магії';
             node.style.left = `${item.xPct}%`;
             node.style.top = `${item.yPct}%`;
             node.textContent = '✦';
@@ -9279,7 +9372,10 @@
         const idx = activeMagicParticles.findIndex(item => item.id === Number(id));
         if (idx < 0) return;
         const [item] = activeMagicParticles.splice(idx, 1);
-        const gain = getMagicMultiplier();
+        const baseGain = getMagicMultiplier();
+        // Розмір і множник визначаються при появі частинки, тож гравець бачить x5 наперед.
+        const isLargeMagic = Boolean(item.isLarge);
+        const gain = baseGain * (isLargeMagic ? 5 : 1);
         s.magic += gain;
         s.totalMagic += gain;
         s.magicConcentration = Math.max(0, (s.magicConcentration || 0) - 0.1);
@@ -9291,7 +9387,7 @@
             pop.className = 'alm-magic-pop';
             pop.style.left = `${item.xPct}%`;
             pop.style.top = `${item.yPct}%`;
-            pop.textContent = `+${formatWholeNumber(gain)} ✨`;
+            pop.textContent = `${isLargeMagic ? '💥 ВЕЛИКА! ' : ''}+${formatWholeNumber(gain)} ✨`;
             zone.appendChild(pop);
             setTimeout(() => { if (pop.parentNode) pop.remove(); }, 850);
         }
@@ -9378,11 +9474,14 @@
             if (!s.fishIndex || typeof s.fishIndex !== 'object') s.fishIndex = {};
             s.fishIndex[caught.id] = (Number(s.fishIndex[caught.id]) || 0) + 1;
             const indexMult = getFishIndexBonusMultiplier();
-            const amount = caught.amount * getFishMultiplier() * indexMult;
+            const fishPotionMult = (s.potionEffects && s.potionEffects.fish > 0) ? 1.5 : 1;
+            const baseAmount = caught.amount * getFishMultiplier() * indexMult * fishPotionMult;
+            const isLargeFish = Math.random() < (getLargeFishChancePct() / 100);
+            const amount = baseAmount * (isLargeFish ? 5 : 1);
             s.fish += amount;
             s.totalFish += amount;
             s.fishConcentration = Math.max(0, (s.fishConcentration || 0) - 2);
-            s.lastFishMessage = `${caught.icon} Спіймано: ${caught.name}! +${formatWholeNumber(amount)} риби (індекс x${indexMult.toFixed(2)})`;
+            s.lastFishMessage = `${caught.icon} Спіймано: ${caught.name}! ${isLargeFish ? '💥 ВЕЛИКА РИБА! ' : ''}+${formatWholeNumber(amount)} риби (індекс x${indexMult.toFixed(2)})`;
             s.fishingPhase = 'idle';
             s.fishBiteAtMs = null;
             s.fishBiteEndMs = null;
@@ -9661,8 +9760,913 @@
         } else if (activeRoomStep === 220) {
             renderAdvancedRoomLeaderboard('alm-fish-lb-list', 'totalFish', s.totalFish || s.fish || 0, value => `🐟 ${formatWholeNumber(value)}`);
             renderRarestFishLeaderboard();
+        } else if (activeRoomStep === 240) {
+            renderAdvancedRoomLeaderboard('alm-cat-mice-lb-list', 'totalMiceCollected', s.totalMiceCollected || 0, value => `🐭 ${formatWholeNumber(value)}`);
+        } else if (activeRoomStep === 250) {
+            renderAdvancedRoomLeaderboard('alm-quest-tokens-lb-list', 'totalQuestTokensCollected', s.totalQuestTokensCollected || 0, value => `🪙 ${formatWholeNumber(value)}`);
         }
     }
+
+    // ==========================================================
+    // ДОДАТКОВІ КІМНАТИ 230–260: ФРУКТИ, КОТИ, ЩОДЕННІ КВЕСТИ, БОНУСИ
+    // ==========================================================
+    const ROOM230_SPAWN_BASE = 1.5;
+    const ROOM230_CAPACITY_BASE = 30;
+    const ROOM230_SPAWN_COST = 100e15; // 100 Qa — перша прокачка
+    const ROOM230_SPACE_COST = 5e15; // 5 Qa
+    const ROOM230_RARE_COST = 20000; // vitamins
+    const CAT_EGG_COST = 500;
+    const CAT_SLOT_COSTS = [500e15, 2e18, 5e18]; // 500 Qa, 2 Qi, 5 Qi
+    const CAT_LARP_BASE_COST = 20;
+    const CAT_LARP_COST_SCALE = 1.1;
+    const QUEST_EXTRA_COST = 2.5e18; // 2.5 Qi
+    const QUEST_LARP_BASE_COST = 15;
+    const LARGE_MAGIC_BASE_COST = 40e15; // 40 Qa
+    const LARGE_FISH_BASE_COST = 60e15; // 60 Qa
+
+    const CAT_CONFIG = [
+        { id: 'cat1', name: 'Мурчик-Щасливчик', icon: '🐈', fish: 40, duration: 15*60, min: 1, max: 4, odds: 'решта шансів' },
+        { id: 'cat2', name: 'Пухнастик', icon: '🐈‍⬛', fish: 30, duration: 5*60, min: 1, max: 3, odds: '1/7', denominator: 7 },
+        { id: 'cat3', name: 'Тигрик', icon: '🐅', fish: 150, duration: 30*60, min: 4, max: 9, odds: '1/10', denominator: 10 },
+        { id: 'cat4', name: 'Капітан Вус', icon: '🧢🐱', fish: 800, duration: 2*3600, min: 13, max: 18, odds: '1/12', denominator: 12 },
+        { id: 'cat5', name: 'Барон Котолап', icon: '🎩🐈', fish: 1000, duration: 7*3600, min: 19, max: 23, odds: '1/15', denominator: 15 },
+        { id: 'cat6', name: 'Шторм', icon: '🌩️🐈', fish: 500, duration: 3600, min: 15, max: 21, odds: '1/20', denominator: 20 },
+        { id: 'cat7', name: 'Рибний Магнат', icon: '🐟🐈', fish: 2300, duration: 2*3600, min: 18, max: 62, odds: '1/25', denominator: 25 },
+        { id: 'cat8', name: 'Нічний Мандрівник', icon: '🌙🐈', fish: 1500, duration: 21*3600, min: 55, max: 75, odds: '1/30', denominator: 30 },
+        { id: 'cat9', name: 'Жвавчик', icon: '⚡🐈', fish: 1200, duration: 45*60, min: 25, max: 32, odds: '1/35', denominator: 35 },
+        { id: 'cat10', name: 'Турбо-Мур', icon: '🚀🐈', fish: 750, duration: 8*60, min: 9, max: 12, odds: '1/40', denominator: 40 },
+        { id: 'cat11', name: 'Король Вусів', icon: '👑🐈', fish: 5000, duration: 5*3600, min: 80, max: 110, odds: '1/45', denominator: 45 },
+        { id: 'cat12', name: 'Космокіт', icon: '🪐🐈', fish: 1400, duration: 3600, min: 36, max: 50, odds: '1/50', denominator: 50 }
+    ];
+    const CAT_REMAINDER_CHANCE = 1 - CAT_CONFIG.slice(1).reduce((sum, cat) => sum + 1 / cat.denominator, 0);
+
+    const DAILY_QUEST_POOL = [
+        { id:'snow100', title:'Добути 100 млн сніжинок', metric:'snow', target:100e6, reward:10 },
+        { id:'snow150', title:'Добути 150 млн сніжинок', metric:'snow', target:150e6, reward:12 },
+        { id:'snow200', title:'Добути 200 млн сніжинок', metric:'snow', target:200e6, reward:14 },
+        { id:'trash3', title:'Добути 3 млн сміття', metric:'trash', target:3e6, reward:10 },
+        { id:'trash5', title:'Добути 5 млн сміття', metric:'trash', target:5e6, reward:12 },
+        { id:'trash7', title:'Добути 7 млн сміття', metric:'trash', target:7e6, reward:14 },
+        { id:'rooster3', title:'Вбити 3 когутів', metric:'roosters', target:3, reward:10 },
+        { id:'rooster5', title:'Вбити 5 когутів', metric:'roosters', target:5, reward:12 },
+        { id:'rooster7', title:'Вбити 7 когутів', metric:'roosters', target:7, reward:14 },
+        { id:'goldrooster', title:'Вбити 1 золотого когута', metric:'goldRoosters', target:1, reward:15 },
+        { id:'vit100', title:'Добути 100 тис. вітамінів', metric:'vitamins', target:100e3, reward:10 },
+        { id:'vit150', title:'Добути 150 тис. вітамінів', metric:'vitamins', target:150e3, reward:12 },
+        { id:'vit200', title:'Добути 200 тис. вітамінів', metric:'vitamins', target:200e3, reward:14 },
+        { id:'stone300', title:'Добути 300 тис. каменю', metric:'stone', target:300e3, reward:10 },
+        { id:'stone450', title:'Добути 450 тис. каменю', metric:'stone', target:450e3, reward:12 },
+        { id:'stone600', title:'Добути 600 тис. каменю', metric:'stone', target:600e3, reward:14 },
+        { id:'orangutan', title:'Вбити орангутанга', metric:'orangutans', target:1, reward:15 },
+        { id:'titles2000', title:'Відкрити 2 000 титулів', metric:'titles', target:2000, reward:10 },
+        { id:'titles3500', title:'Відкрити 3 500 титулів', metric:'titles', target:3500, reward:12 },
+        { id:'titles5000', title:'Відкрити 5 000 титулів', metric:'titles', target:5000, reward:14 },
+        { id:'eternal', title:'Вибити титул «Вічний»', metric:'eternal', target:1, reward:15 },
+        { id:'astral', title:'Вибити титул «Посланець Космосу»', metric:'astral', target:1, reward:17 },
+        { id:'magic80', title:'Зібрати 80 тис. магії', metric:'magic', target:80e3, reward:11 },
+        { id:'magic120', title:'Зібрати 120 тис. магії', metric:'magic', target:120e3, reward:12 },
+        { id:'magic180', title:'Зібрати 180 тис. магії', metric:'magic', target:180e3, reward:14 },
+        { id:'fish3000', title:'Впіймати 3 000 риби', metric:'fish', target:3000, reward:11 },
+        { id:'fish5000', title:'Впіймати 5 000 риби', metric:'fish', target:5000, reward:12 },
+        { id:'fish7500', title:'Впіймати 7 500 риби', metric:'fish', target:7500, reward:14 },
+        { id:'ruby', title:'Впіймати рубінову піранью', metric:'ruby', target:1, reward:16 },
+        { id:'salmon', title:'Впіймати королівського лосося', metric:'salmon', target:1, reward:18 }
+    ];
+
+    let activeMergeItems230 = [];
+    let nextMerge230Id = 1;
+    let merge230SpawnAccumSec = 0;
+    let draggingMerge230Id = null;
+    let catPickerSlotIndex = null;
+    // Захист від повторного отримання нагороди за одне й те саме полювання.
+    const catCollectionLocks = new Set();
+    let addedAudioContext = null;
+
+    function ensureAddedContentState(s) {
+        const defaults = {
+            savedMergeItems230: [], room230SpawnLvl: 0, room230SpaceLvl: 0,
+            room230RareTargetLevel: 3, room230RareChancePct: 0, room230RareUpgradeCount: 0, room230GuaranteedLevel: 1,
+            catEggActive: false, catEggHits: 0, catInventory: {}, goldCatInventory: {}, catSlots: [null, null],
+            catSlotCount: 2, mice: 0, catLarpLvl: 0,
+            questTokens: 0, questExtraSlotUnlocked: false, questLarpLvl: 0,
+            dailyQuestDayKey: '', dailyQuestSnapshot: null, dailyQuests: [],
+            largeMagicChanceLvl: 0, largeFishChanceLvl: 0
+        };
+        Object.keys(defaults).forEach(key => { if (s[key] === undefined || s[key] === null) s[key] = defaults[key]; });
+        s.room230SpawnLvl = Math.min(5, Math.max(0, Math.floor(Number(s.room230SpawnLvl) || 0)));
+        s.room230SpaceLvl = Math.min(20, Math.max(0, Math.floor(Number(s.room230SpaceLvl) || 0)));
+        s.room230RareTargetLevel = Math.max(3, Math.floor(Number(s.room230RareTargetLevel) || 3));
+        s.room230RareChancePct = Math.max(0, Math.min(100, Number(s.room230RareChancePct) || 0));
+        s.room230RareUpgradeCount = Math.max(0, Math.floor(Number(s.room230RareUpgradeCount) || 0));
+        s.room230GuaranteedLevel = Math.max(1, Math.floor(Number(s.room230GuaranteedLevel) || 1));
+        s.catEggActive = Boolean(s.catEggActive);
+        s.catEggHits = Math.min(4, Math.max(0, Math.floor(Number(s.catEggHits) || 0)));
+        s.catInventory = s.catInventory && typeof s.catInventory === 'object' ? s.catInventory : {};
+        s.goldCatInventory = s.goldCatInventory && typeof s.goldCatInventory === 'object' ? s.goldCatInventory : {};
+        CAT_CONFIG.forEach(cat => {
+            s.catInventory[cat.id] = Math.max(0, Math.floor(Number(s.catInventory[cat.id]) || 0));
+            s.goldCatInventory[cat.id] = Math.max(0, Math.floor(Number(s.goldCatInventory[cat.id]) || 0));
+        });
+        s.catSlots = Array.isArray(s.catSlots) ? s.catSlots.slice(0, 5) : [null, null];
+        while (s.catSlots.length < 5) s.catSlots.push(null);
+        s.catSlotCount = Math.min(5, Math.max(2, Math.floor(Number(s.catSlotCount) || 2)));
+        s.catSlots = s.catSlots.map((slot, index) => {
+            if (!slot || !CAT_CONFIG.some(cat => cat.id === slot.catId)) return null;
+            let status = ['hungry','searching','ready'].includes(slot.status) ? slot.status : 'hungry';
+            const endMs = Number(slot.searchEndMs);
+            let pendingMice = Math.max(0, Math.floor(Number(slot.pendingMice) || 0));
+            let huntId = Math.max(0, Math.floor(Number(slot.huntId) || 0));
+            const claimedHuntId = Math.max(0, Math.floor(Number(slot.claimedHuntId) || 0));
+
+            // Нормалізуємо стани, щоб нагорода не залишалася доступною після отримання.
+            if (status === 'hungry') {
+                pendingMice = 0;
+            } else if (status === 'searching') {
+                pendingMice = 0;
+                if (!Number.isFinite(endMs) || endMs <= 0) status = 'hungry';
+            } else if (pendingMice <= 0) {
+                status = 'hungry';
+            }
+
+            // Міграція котів, які вже полювали до додавання захисту від повторного збору.
+            if (!huntId && (status === 'searching' || status === 'ready')) {
+                huntId = Math.max(1, Number.isFinite(endMs) && endMs > 0 ? Math.floor(endMs) : Date.now() + index);
+            }
+
+            return {
+                catId: slot.catId,
+                gold: Boolean(slot.gold),
+                status,
+                searchEndMs: status === 'searching' && Number.isFinite(endMs) && endMs > 0 ? endMs : null,
+                pendingMice,
+                huntId,
+                claimedHuntId
+            };
+        });
+        s.mice = Math.max(0, Number(s.mice) || 0);
+        // Одноразова міграція старих збережень: баланс на момент оновлення стає стартовим підсумком.
+        if (!Number.isFinite(Number(s.totalMiceCollected))) s.totalMiceCollected = s.mice;
+        s.totalMiceCollected = Math.max(0, Number(s.totalMiceCollected) || 0);
+        s.catLarpLvl = Math.max(0, Math.floor(Number(s.catLarpLvl) || 0));
+        s.questTokens = Math.max(0, Number(s.questTokens) || 0);
+        if (!Number.isFinite(Number(s.totalQuestTokensCollected))) s.totalQuestTokensCollected = s.questTokens;
+        s.totalQuestTokensCollected = Math.max(0, Number(s.totalQuestTokensCollected) || 0);
+        s.questExtraSlotUnlocked = Boolean(s.questExtraSlotUnlocked);
+        s.questLarpLvl = Math.max(0, Math.floor(Number(s.questLarpLvl) || 0));
+        s.dailyQuests = Array.isArray(s.dailyQuests) ? s.dailyQuests.slice(0, 4) : [];
+        s.dailyQuestSnapshot = s.dailyQuestSnapshot && typeof s.dailyQuestSnapshot === 'object' ? s.dailyQuestSnapshot : null;
+        s.largeMagicChanceLvl = Math.min(50, Math.max(0, Math.floor(Number(s.largeMagicChanceLvl) || 0)));
+        s.largeFishChanceLvl = Math.min(50, Math.max(0, Math.floor(Number(s.largeFishChanceLvl) || 0)));
+        if (!Number.isFinite(Number(s.totalRecycledMaterial))) s.totalRecycledMaterial = Math.max(0, Number(s.recycledMaterial) || 0);
+        s.totalRecycledMaterial = Math.max(Number(s.recycledMaterial) || 0, Number(s.totalRecycledMaterial) || 0);
+        s.savedMergeItems230 = Array.isArray(s.savedMergeItems230) ? s.savedMergeItems230.filter(it => it && Number.isFinite(Number(it.xPct)) && Number.isFinite(Number(it.yPct)) && Number(it.level) >= 1).slice(0, 50) : [];
+    }
+
+    function restoreRoom230MergeItems(s) {
+        if (activeMergeItems230.length === 0 && Array.isArray(s.savedMergeItems230) && s.savedMergeItems230.length) {
+            activeMergeItems230 = s.savedMergeItems230.map(it => ({ id: nextMerge230Id++, xPct: Number(it.xPct), yPct: Number(it.yPct), level: Math.min(999, Math.max(1, Math.floor(Number(it.level) || 1))) }));
+        }
+    }
+
+    function playAddedSound(kind = 'click') {
+        try {
+            const AudioCtor = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtor) return;
+            if (!addedAudioContext) addedAudioContext = new AudioCtor();
+            const ctx = addedAudioContext;
+            if (ctx.state === 'suspended') ctx.resume();
+            const presets = {
+                click: [520, 0.035, 'sine'], success: [880, 0.12, 'triangle'],
+                merge: [660, 0.09, 'sine'], hatch: [1040, 0.22, 'triangle'],
+                collect: [740, 0.12, 'sine'], quest: [980, 0.18, 'triangle'],
+                error: [180, 0.10, 'square']
+            };
+            const [freq, duration, type] = presets[kind] || presets.click;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime);
+            if (kind === 'hatch' || kind === 'quest') osc.frequency.exponentialRampToValueAtTime(freq * 1.45, ctx.currentTime + duration);
+            gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + duration + 0.02);
+        } catch (e) {}
+    }
+
+    function getAddedLarpMultiplier() {
+        const s = initAuraLarpMonsterState();
+        const catMult = 1 + Math.max(0, s.catLarpLvl || 0) * 0.05;
+        const questMult = 1 + Math.max(0, s.questLarpLvl || 0) * 0.05;
+        return Number((catMult * questMult).toFixed(4));
+    }
+
+    function getRoom230SpawnInterval() { const s = initAuraLarpMonsterState(); return Math.max(0.5, ROOM230_SPAWN_BASE - (s.room230SpawnLvl || 0) * 0.1); }
+    function getRoom230Capacity() { const s = initAuraLarpMonsterState(); return ROOM230_CAPACITY_BASE + (s.room230SpaceLvl || 0); }
+    function getRoom230SpawnCost() { const s = initAuraLarpMonsterState(); return Math.round(ROOM230_SPAWN_COST * Math.pow(1.6, s.room230SpawnLvl || 0)); }
+    function getRoom230SpaceCost() { const s = initAuraLarpMonsterState(); return Math.round(ROOM230_SPACE_COST * Math.pow(1.35, s.room230SpaceLvl || 0)); }
+    function getRoom230RareCost() { const s = initAuraLarpMonsterState(); return Math.round(ROOM230_RARE_COST * Math.pow(1.1, s.room230RareUpgradeCount || 0)); }
+    function getRoom230GuaranteedLevel() {
+        const s = initAuraLarpMonsterState();
+        const base = (s.room230SpawnLvl >= 5 && s.room230SpaceLvl >= 20) ? 2 : 1;
+        return Math.max(base, s.room230GuaranteedLevel || 1);
+    }
+    function getLargeMagicChancePct() { const s = initAuraLarpMonsterState(); return Math.min(50, (s.largeMagicChanceLvl || 0)); }
+    function getLargeFishChancePct() { const s = initAuraLarpMonsterState(); return Math.min(50, (s.largeFishChanceLvl || 0)); }
+    function getLargeMagicChanceCost() { const s = initAuraLarpMonsterState(); return Math.round(LARGE_MAGIC_BASE_COST * Math.pow(1.12, s.largeMagicChanceLvl || 0)); }
+    function getLargeFishChanceCost() { const s = initAuraLarpMonsterState(); return Math.round(LARGE_FISH_BASE_COST * Math.pow(1.14, s.largeFishChanceLvl || 0)); }
+
+    function cleanMergeItemsBelow(items, minLevel, zoneId) {
+        const removed = items.filter(item => item.level < minLevel);
+        if (!removed.length) return false;
+        const ids = new Set(removed.map(item => item.id));
+        for (let i = items.length - 1; i >= 0; i--) if (ids.has(items[i].id)) items.splice(i, 1);
+        const zone = document.getElementById(zoneId);
+        if (zone) removed.forEach(item => { const el = zone.querySelector(`[data-merge-id="${item.id}"]`); if (el) el.remove(); });
+        return true;
+    }
+
+    function makeMergeDomItem(item, zone) {
+        const meta = getMergeMetaByLevel(item.level);
+        const el = document.createElement('div');
+        el.className = 'alm-merge-item';
+        el.dataset.mergeId = String(item.id);
+        el.style.left = `${item.xPct}%`;
+        el.style.top = `${item.yPct}%`;
+        el.innerHTML = `<span class="alm-merge-emoji">${meta.icon}</span><span class="alm-merge-lvl-badge">Lv.${item.level}</span>`;
+        zone.appendChild(el);
+    }
+
+    function spawnRoom230Fruit() {
+        const s = initAuraLarpMonsterState();
+        const cap = getRoom230Capacity();
+        if (activeMergeItems230.length >= cap) return false;
+        const guaranteed = getRoom230GuaranteedLevel();
+        let level = guaranteed;
+        const rareChance = Math.max(0, Math.min(100, Number(s.room230RareChancePct) || 0));
+        if (s.room230RareTargetLevel > guaranteed && rareChance > 0 && Math.random() < rareChance / 100) level = s.room230RareTargetLevel;
+        const item = { id: nextMerge230Id++, xPct: Number((10 + Math.random() * 80).toFixed(2)), yPct: Number((18 + Math.random() * 68).toFixed(2)), level };
+        activeMergeItems230.push(item);
+        const zone = document.getElementById('alm-merge-zone-230');
+        if (zone) makeMergeDomItem(item, zone);
+        const count = document.getElementById('alm-merge-active-count-230');
+        if (count) count.textContent = `${activeMergeItems230.length} / ${cap}`;
+        persistAuraLarpState(false);
+        return true;
+    }
+
+    function renderRoom230Items() {
+        const zone = document.getElementById('alm-merge-zone-230');
+        if (!zone) return;
+        zone.querySelectorAll('.alm-merge-item').forEach(el => el.remove());
+        activeMergeItems230.forEach(item => makeMergeDomItem(item, zone));
+        const count = document.getElementById('alm-merge-active-count-230');
+        if (count) count.textContent = `${activeMergeItems230.length} / ${getRoom230Capacity()}`;
+    }
+
+    function bindRoom230MergeHandlers() {
+        const zone = document.getElementById('alm-merge-zone-230');
+        if (!zone || zone.dataset.bound === '1') return;
+        zone.dataset.bound = '1';
+        zone.addEventListener('pointerdown', handleRoom230PointerDown);
+    }
+
+    function handleRoom230PointerDown(event) {
+        if (!canInteractWithRoom(230)) return;
+        const el = event.target && event.target.closest ? event.target.closest('.alm-merge-item') : null;
+        if (!el) return;
+        event.preventDefault();
+        draggingMerge230Id = Number(el.dataset.mergeId);
+        el.classList.add('dragging');
+        el.style.zIndex = '25';
+    }
+
+    function findRoom230MergeTarget(item, x, y, rect) {
+        let best = null, bestDistance = Infinity;
+        activeMergeItems230.forEach(other => {
+            if (other.id === item.id || other.level !== item.level || other.level >= 999) return;
+            const cx = rect.left + other.xPct / 100 * rect.width;
+            const cy = rect.top + other.yPct / 100 * rect.height;
+            const distance = Math.hypot(x - cx, y - cy);
+            if (distance <= 42 && distance < bestDistance) { best = other; bestDistance = distance; }
+        });
+        return best;
+    }
+
+    function handleRoom230PointerMove(event) {
+        if (draggingMerge230Id === null) return;
+        const zone = document.getElementById('alm-merge-zone-230');
+        if (!zone) return;
+        const rect = zone.getBoundingClientRect();
+        const item = activeMergeItems230.find(it => it.id === draggingMerge230Id);
+        const el = zone.querySelector(`[data-merge-id="${draggingMerge230Id}"]`);
+        if (!item || !el) { draggingMerge230Id = null; return; }
+        item.xPct = Number(Math.min(93, Math.max(7, ((event.clientX - rect.left) / rect.width) * 100)).toFixed(2));
+        item.yPct = Number(Math.min(90, Math.max(14, ((event.clientY - rect.top) / rect.height) * 100)).toFixed(2));
+        el.style.left = `${item.xPct}%`; el.style.top = `${item.yPct}%`;
+        zone.querySelectorAll('.merge-target-highlight').forEach(node => node.classList.remove('merge-target-highlight'));
+        const target = findRoom230MergeTarget(item, event.clientX, event.clientY, rect);
+        if (target) { const targetEl = zone.querySelector(`[data-merge-id="${target.id}"]`); if (targetEl) targetEl.classList.add('merge-target-highlight'); }
+    }
+
+    function handleRoom230PointerUp(event) {
+        if (draggingMerge230Id === null) return;
+        const id = draggingMerge230Id; draggingMerge230Id = null;
+        const zone = document.getElementById('alm-merge-zone-230');
+        if (!zone) return;
+        zone.querySelectorAll('.merge-target-highlight').forEach(node => node.classList.remove('merge-target-highlight'));
+        const draggedEl = zone.querySelector(`[data-merge-id="${id}"]`);
+        if (draggedEl) { draggedEl.classList.remove('dragging'); draggedEl.style.zIndex = '5'; }
+        if (!canInteractWithRoom(230)) return;
+        const idx = activeMergeItems230.findIndex(it => it.id === id);
+        if (idx < 0) return;
+        const item = activeMergeItems230[idx];
+        const rect = zone.getBoundingClientRect();
+        const target = findRoom230MergeTarget(item, event.clientX, event.clientY, rect);
+        if (!target) return;
+        const s = initAuraLarpMonsterState();
+        target.level = Math.min(999, target.level + 1);
+        activeMergeItems230.splice(idx, 1);
+        if (draggedEl) draggedEl.remove();
+        const targetEl = zone.querySelector(`[data-merge-id="${target.id}"]`);
+        if (targetEl) {
+            const meta = getMergeMetaByLevel(target.level);
+            targetEl.innerHTML = `<span class="alm-merge-emoji">${meta.icon}</span><span class="alm-merge-lvl-badge">Lv.${target.level}</span>`;
+            targetEl.classList.remove('merge-pop-in'); void targetEl.offsetWidth; targetEl.classList.add('merge-pop-in');
+        }
+        const vitaminGain = getVitaminRewardForMerge(target.level);
+        s.vitamins = Number((s.vitamins + vitaminGain).toFixed(4));
+        s.totalVitamins = Number((s.totalVitamins + vitaminGain).toFixed(4));
+        const pop = document.createElement('div'); pop.className = 'alm-merge-pop'; pop.style.left = `${target.xPct}%`; pop.style.top = `${target.yPct}%`; pop.textContent = `+${formatVitaminValue(vitaminGain)} 💊`; zone.appendChild(pop);
+        setTimeout(() => { if (pop.parentNode) pop.remove(); }, 700);
+        playAddedSound('merge');
+        updateRoom230Hud();
+        persistAuraLarpState(false);
+    }
+
+    function updateRoom230Hud() {
+        const s = initAuraLarpMonsterState();
+        const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        set('alm-vitamin-balance-230', formatVitaminValue(s.vitamins));
+        set('alm-vitamin-total-230', formatVitaminValue(s.totalVitamins));
+        set('alm-merge-active-count-230', `${activeMergeItems230.length} / ${getRoom230Capacity()}`);
+        set('alm-merge-active-zone-count-230', `${activeMergeItems230.length} / ${getRoom230Capacity()}`);
+        set('alm-room230-spawn-rate', `${getRoom230SpawnInterval().toFixed(1)} сек`);
+        set('alm-room230-space', String(getRoom230Capacity()));
+        set('alm-room230-rare-chance', `${s.room230RareChancePct}% на Lv.${s.room230RareTargetLevel}`);
+        const spawnBtn = document.getElementById('alm-room230-spawn-upg');
+        const spaceBtn = document.getElementById('alm-room230-space-upg');
+        const rareBtn = document.getElementById('alm-room230-rare-upg');
+        if (spawnBtn) spawnBtn.disabled = !canInteractWithRoom(230) || s.room230SpawnLvl >= 5 || s.larp < getRoom230SpawnCost();
+        if (spaceBtn) spaceBtn.disabled = !canInteractWithRoom(230) || s.room230SpaceLvl >= 20 || s.larp < getRoom230SpaceCost();
+        if (rareBtn) rareBtn.disabled = !canInteractWithRoom(230) || s.vitamins < getRoom230RareCost();
+        set('alm-room230-spawn-cost', s.room230SpawnLvl >= 5 ? 'МАКС.' : formatWholeNumber(getRoom230SpawnCost()) + ' ларпів');
+        set('alm-room230-space-cost', s.room230SpaceLvl >= 20 ? 'МАКС.' : formatWholeNumber(getRoom230SpaceCost()) + ' ларпів');
+        set('alm-room230-rare-cost', formatWholeNumber(getRoom230RareCost()) + ' вітамінів');
+    }
+
+    function buyRoom230SpawnUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(230) || s.room230SpawnLvl >= 5) return;
+        const cost = getRoom230SpawnCost(); if (s.larp < cost) return;
+        s.larp -= cost; s.room230SpawnLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyRoom230SpaceUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(230) || s.room230SpaceLvl >= 20) return;
+        const cost = getRoom230SpaceCost(); if (s.larp < cost) return;
+        s.larp -= cost; s.room230SpaceLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyRoom230RareUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(230)) return;
+        const cost = getRoom230RareCost(); if (s.vitamins < cost) return;
+        s.vitamins -= cost; s.room230RareUpgradeCount++;
+        s.room230RareChancePct = Number((s.room230RareChancePct + 5).toFixed(2));
+        if (s.room230RareChancePct >= 100) {
+            s.room230GuaranteedLevel = Math.max(s.room230GuaranteedLevel || 1, s.room230RareTargetLevel);
+            s.room230RareTargetLevel++;
+            s.room230RareChancePct = 5;
+        }
+        cleanMergeItemsBelow(activeMergeItems230, getRoom230GuaranteedLevel(), 'alm-merge-zone-230');
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+
+    function getCatById(id) { return CAT_CONFIG.find(cat => cat.id === id) || null; }
+    function getCatChanceText(cat) {
+        if (cat.id !== 'cat1') return cat.odds;
+        return `решта (${(CAT_REMAINDER_CHANCE * 100).toFixed(2)}%)`;
+    }
+    function rollCatDrop() {
+        const roll = Math.random();
+        let cursor = CAT_REMAINDER_CHANCE;
+        if (roll < cursor) return CAT_CONFIG[0];
+        for (let i = 1; i < CAT_CONFIG.length; i++) {
+            cursor += 1 / CAT_CONFIG[i].denominator;
+            if (roll < cursor) return CAT_CONFIG[i];
+        }
+        return CAT_CONFIG[0];
+    }
+    function openCatPicker(slotIndex) {
+        const s = initAuraLarpMonsterState();
+        if (!canInteractWithRoom(240) || slotIndex < 0 || slotIndex >= s.catSlotCount) return;
+        const old = s.catSlots[slotIndex];
+        if (old && (old.status !== 'hungry' || old.pendingMice > 0)) return;
+        catPickerSlotIndex = slotIndex;
+        const modal = document.getElementById('alm-cat-picker-modal');
+        const list = document.getElementById('alm-cat-picker-list');
+        if (!modal || !list) return;
+        list.innerHTML = CAT_CONFIG.map(cat => {
+            const normal = s.catInventory[cat.id] || 0, gold = s.goldCatInventory[cat.id] || 0;
+            return `<div class="alm-cat-picker-row"><span>${cat.icon} <b>${cat.name}</b><small>Звичайних: ${normal} • Золотих: ${gold}</small></span><span><button class="alm-advanced-secondary" onclick="window.assignAuraLarpCat(${slotIndex},'${cat.id}',false)" ${normal > 0 ? '' : 'disabled'}>Звичайний</button> <button class="alm-advanced-secondary" onclick="window.assignAuraLarpCat(${slotIndex},'${cat.id}',true)" ${gold > 0 ? '' : 'disabled'}>Золотий</button></span></div>`;
+        }).join('');
+        modal.classList.add('active');
+    }
+    function closeCatPicker() { const modal = document.getElementById('alm-cat-picker-modal'); if (modal) modal.classList.remove('active'); catPickerSlotIndex = null; }
+    function assignCatToSlot(slotIndex, catId, gold) {
+        const s = initAuraLarpMonsterState();
+        if (!canInteractWithRoom(240) || slotIndex < 0 || slotIndex >= s.catSlotCount) return;
+        const cat = getCatById(catId); if (!cat) return;
+        const old = s.catSlots[slotIndex];
+        if (old && (old.status !== 'hungry' || old.pendingMice > 0)) return;
+        const inventory = gold ? s.goldCatInventory : s.catInventory;
+        if ((inventory[catId] || 0) <= 0) return;
+        if (old) {
+            if (old.gold) s.goldCatInventory[old.catId] = (s.goldCatInventory[old.catId] || 0) + 1;
+            else s.catInventory[old.catId] = (s.catInventory[old.catId] || 0) + 1;
+        }
+        inventory[catId]--;
+        s.catSlots[slotIndex] = { catId, gold: Boolean(gold), status: 'hungry', searchEndMs: null, pendingMice: 0, huntId: 0, claimedHuntId: 0 };
+        closeCatPicker(); playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function removeCatFromSlot(slotIndex) {
+        const s = initAuraLarpMonsterState();
+        const slot = s.catSlots[slotIndex];
+        if (!canInteractWithRoom(240) || !slot || slot.status !== 'hungry' || slot.pendingMice > 0) return;
+        if (slot.gold) s.goldCatInventory[slot.catId] = (s.goldCatInventory[slot.catId] || 0) + 1;
+        else s.catInventory[slot.catId] = (s.catInventory[slot.catId] || 0) + 1;
+        s.catSlots[slotIndex] = null;
+        persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function feedCat(slotIndex) {
+        const s = initAuraLarpMonsterState();
+        const index = Number(slotIndex);
+        if (!Number.isInteger(index) || index < 0 || index >= s.catSlotCount) return false;
+        if (!canInteractWithRoom(240)) return false;
+
+        const slot = s.catSlots[index];
+        if (!slot || slot.status !== 'hungry' || Number(slot.pendingMice) > 0) return false;
+
+        const cat = getCatById(slot.catId);
+        const fishBalance = Math.max(0, Number(s.fish) || 0);
+        if (!cat || fishBalance < cat.fish) return false;
+
+        // Замінюємо об'єкт слота цілком, щоб статус полювання не губився
+        // під час нормалізації/збереження стану модуля.
+        const startedAt = getCurrentNowMs();
+        const huntId = Math.max(Math.floor(startedAt), (Number(slot.huntId) || 0) + 1, (Number(slot.claimedHuntId) || 0) + 1);
+        s.fish = Math.max(0, fishBalance - cat.fish);
+        s.catSlots[index] = {
+            catId: slot.catId,
+            gold: Boolean(slot.gold),
+            status: 'searching',
+            searchEndMs: startedAt + Number(cat.duration) * 1000,
+            pendingMice: 0,
+            huntId,
+            claimedHuntId: Number(slot.claimedHuntId) || 0
+        };
+
+        // Спершу надійно зберігаємо стан самого модуля, а потім перемальовуємо
+        // кімнату: гравець одразу побачить таймер полювання замість кнопки годування.
+        persistAuraLarpState(false);
+        playAddedSound('success');
+        renderAuraLarpMonsterUI(false);
+        updateAddedRoomDynamicHud();
+        return true;
+    }
+    function collectCatMice(slotIndex, buttonEl) {
+        const index = Number(slotIndex);
+        if (!Number.isInteger(index) || index < 0 || index >= 5) return false;
+        const s = initAuraLarpMonsterState();
+        const slot = s.catSlots[index];
+        if (!canInteractWithRoom(240) || !slot || slot.status !== 'ready') return false;
+
+        const reward = Math.max(0, Math.floor(Number(slot.pendingMice) || 0));
+        const huntId = Math.max(0, Math.floor(Number(slot.huntId) || 0));
+        if (reward <= 0 || huntId <= 0 || Number(slot.claimedHuntId) === huntId) {
+            // Якщо UI або старе збереження ще показує вже отриману нагороду,
+            // примусово повертаємо кота в голодний стан без повторної виплати.
+            if (Number(slot.claimedHuntId) === huntId && huntId > 0) {
+                s.catSlots[index] = { ...slot, status: 'hungry', searchEndMs: null, pendingMice: 0 };
+                persistAuraLarpState(false);
+                renderAuraLarpMonsterUI(false);
+            }
+            return false;
+        }
+
+        const claimKey = `${index}:${huntId}`;
+        if (catCollectionLocks.has(claimKey)) return false;
+        catCollectionLocks.add(claimKey);
+        if (buttonEl) {
+            buttonEl.disabled = true;
+            buttonEl.textContent = 'Отримано ✅';
+        }
+
+        try {
+            // Спочатку фіксуємо одноразове використання нагороди у слоті,
+            // лише після цього додаємо мишей до балансу.
+            s.catSlots[index] = {
+                ...slot,
+                status: 'hungry',
+                searchEndMs: null,
+                pendingMice: 0,
+                claimedHuntId: huntId
+            };
+            s.mice = Math.max(0, Number(s.mice) || 0) + reward;
+            s.totalMiceCollected = (Number(s.totalMiceCollected) || 0) + reward;
+
+            playAddedSound('collect');
+            persistAuraLarpState(true);
+            renderAuraLarpMonsterUI(false);
+            updateAddedRoomDynamicHud();
+            return true;
+        } finally {
+            catCollectionLocks.delete(claimKey);
+        }
+    }
+    function buyCatEgg() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(240) || s.catEggActive || s.fish < CAT_EGG_COST) return;
+        s.fish -= CAT_EGG_COST; s.catEggActive = true; s.catEggHits = 0;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function hitCatEgg() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(240) || !s.catEggActive) return;
+        s.catEggHits = Math.min(4, (s.catEggHits || 0) + 1);
+        if (s.catEggHits >= 4) {
+            const cat = rollCatDrop(); s.catInventory[cat.id] = (s.catInventory[cat.id] || 0) + 1;
+            s.catEggActive = false; s.catEggHits = 0;
+            s.lastCatDrop = cat.id; playAddedSound('hatch');
+            persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+            return;
+        }
+        playAddedSound('click'); persistAuraLarpState(false); renderAuraLarpMonsterUI(false);
+    }
+    function combineGoldenCat(catId) {
+        const s = initAuraLarpMonsterState();
+        if (!canInteractWithRoom(240) || !getCatById(catId) || (s.catInventory[catId] || 0) < 5) return;
+        s.catInventory[catId] -= 5; s.goldCatInventory[catId] = (s.goldCatInventory[catId] || 0) + 1;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyCatLarpUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(240)) return;
+        const cost = Math.round(CAT_LARP_BASE_COST * Math.pow(CAT_LARP_COST_SCALE, s.catLarpLvl || 0));
+        if (s.mice < cost) return;
+        s.mice -= cost; s.catLarpLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyCatSlotUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(240) || s.catSlotCount >= 5) return;
+        const cost = CAT_SLOT_COSTS[s.catSlotCount - 2]; if (s.larp < cost) return;
+        s.larp -= cost; s.catSlotCount++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+
+    function getKyivDateParts(ms) {
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Europe/Kyiv', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date(ms));
+        const out = {}; parts.forEach(part => { if (part.type !== 'literal') out[part.type] = part.value; });
+        return { year:Number(out.year), month:Number(out.month), day:Number(out.day), key:`${out.year}-${out.month}-${out.day}` };
+    }
+    function kyivLocalMidnightToUtc(y, m, d) {
+        const desired = Date.UTC(y, m - 1, d, 0, 0, 0);
+        let guess = desired;
+        const fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Kyiv', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+        for (let i = 0; i < 4; i++) {
+            const parts = {}; fmt.formatToParts(new Date(guess)).forEach(p => { if (p.type !== 'literal') parts[p.type] = Number(p.value); });
+            const represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+            guess += desired - represented;
+        }
+        return guess;
+    }
+    function getNextKyivResetMs(now = getCurrentNowMs()) {
+        const p = getKyivDateParts(now); const tomorrow = new Date(Date.UTC(p.year, p.month - 1, p.day + 1));
+        return kyivLocalMidnightToUtc(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth() + 1, tomorrow.getUTCDate());
+    }
+    function getQuestSnapshot(s) {
+        return {
+            snow:Number(s.totalSnow || 0), trash:Number(s.totalTrash || 0), roosters:Number(s.roostersKilled || 0),
+            goldRoosters:Number(s.goldenRoostersKilled || 0), vitamins:Number(s.totalVitamins || 0), stone:Number(s.totalStone || 0),
+            orangutans:Number(s.orangutanKills || 0), titles:Number(s.titleOpenedTotal || 0), eternal:Number((s.titleCounts || {}).eternal || 0),
+            astral:Number((s.titleCounts || {}).astral_messenger || 0), magic:Number(s.totalMagic || 0), fish:Number(s.totalFish || 0),
+            ruby:Number((s.fishIndex || {}).rubyPiranha || 0), salmon:Number((s.fishIndex || {}).royalSalmon || 0)
+        };
+    }
+    function getQuestMetricValue(metric, s) { return getQuestSnapshot(s)[metric] || 0; }
+    function pickDailyQuests(count, already = []) {
+        const used = new Set(already.map(q => q.id));
+        const candidates = DAILY_QUEST_POOL.filter(q => !used.has(q.id));
+        const chosen = [];
+        while (chosen.length < count && candidates.length) {
+            const idx = Math.floor(Math.random() * candidates.length);
+            const [entry] = candidates.splice(idx, 1); chosen.push({ ...entry, progress:0, completed:false });
+        }
+        return chosen;
+    }
+    function ensureDailyQuests(s, now) {
+        const date = getKyivDateParts(now);
+        if (s.dailyQuestDayKey !== date.key || !Array.isArray(s.dailyQuests) || !s.dailyQuests.length || !s.dailyQuestSnapshot) {
+            s.dailyQuestDayKey = date.key;
+            s.dailyQuestSnapshot = getQuestSnapshot(s);
+            s.dailyQuests = pickDailyQuests(s.questExtraSlotUnlocked ? 4 : 3);
+            return true;
+        }
+        if (s.questExtraSlotUnlocked && s.dailyQuests.length < 4) {
+            s.dailyQuests = s.dailyQuests.concat(pickDailyQuests(4 - s.dailyQuests.length, s.dailyQuests));
+            return true;
+        }
+        return false;
+    }
+    function updateDailyQuestProgress(s) {
+        const baseline = s.dailyQuestSnapshot || getQuestSnapshot(s);
+        let awarded = false;
+        (s.dailyQuests || []).forEach(q => {
+            if (!q || q.completed) return;
+            const current = getQuestMetricValue(q.metric, s);
+            q.progress = Math.min(q.target, Math.max(0, current - Number(baseline[q.metric] || 0)));
+            if (q.progress >= q.target) {
+                q.completed = true;
+                s.questTokens += q.reward;
+                s.totalQuestTokensCollected = (Number(s.totalQuestTokensCollected) || 0) + q.reward;
+                awarded = true;
+                playAddedSound('quest');
+            }
+        });
+        return awarded;
+    }
+    function buyExtraDailyQuest() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(250) || s.questExtraSlotUnlocked || s.larp < QUEST_EXTRA_COST) return;
+        s.larp -= QUEST_EXTRA_COST; s.questExtraSlotUnlocked = true; ensureDailyQuests(s, getCurrentNowMs());
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyQuestLarpUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(250)) return;
+        const cost = QUEST_LARP_BASE_COST + (s.questLarpLvl || 0);
+        if (s.questTokens < cost) return;
+        s.questTokens -= cost; s.questLarpLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyLargeMagicChanceUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(260) || s.largeMagicChanceLvl >= 50) return;
+        const cost = getLargeMagicChanceCost(); if (s.larp < cost) return;
+        s.larp -= cost; s.largeMagicChanceLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+    function buyLargeFishChanceUpgrade() {
+        const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(260) || s.largeFishChanceLvl >= 50) return;
+        const cost = getLargeFishChanceCost(); if (s.larp < cost) return;
+        s.larp -= cost; s.largeFishChanceLvl++;
+        playAddedSound('success'); persistAuraLarpState(true); renderAuraLarpMonsterUI(false);
+    }
+
+    function renderCatInventoryHtml(s) {
+        return CAT_CONFIG.map(cat => {
+            const normal = s.catInventory[cat.id] || 0, gold = s.goldCatInventory[cat.id] || 0;
+            return `<div class="alm-cat-inventory-row"><span>${cat.icon} <b>${cat.name}</b><small>🐟 ${formatWholeNumber(cat.fish)} / ${formatAdvancedDuration(cat.duration)} • 🐭 ${cat.min}–${cat.max} за пошук • шанс ${getCatChanceText(cat)}</small></span><span>×${normal} звич. / ×${gold} зол.</span><button class="alm-advanced-secondary" onclick="window.combineAuraLarpGoldenCat('${cat.id}')" ${normal >= 5 ? '' : 'disabled'}>Об'єднати 5 → ✨</button></div>`;
+        }).join('');
+    }
+    function renderCatSlotsHtml(s, canAct) {
+        return Array.from({ length:s.catSlotCount }, (_, index) => {
+            const slot = s.catSlots[index];
+            if (!slot) return `<div class="alm-cat-slot"><b>Місце ${index + 1}</b><div class="alm-cat-empty">🐾 Порожнє місце</div><button class="alm-advanced-primary" onclick="window.openAuraLarpCatPicker(${index})" ${canAct ? '' : 'disabled'}>➕ Обрати кота</button></div>`;
+            const cat = getCatById(slot.catId); const title = `${slot.gold ? '✨ Золотий ' : ''}${cat.name}`;
+            let status = slot.status === 'searching' ? `Шукає мишей: <b id="alm-cat-timer-${index}">${formatAdvancedDuration(Math.max(0,(slot.searchEndMs-getCurrentNowMs())/1000))}</b>` : slot.status === 'ready' ? `Знайшов <b>${formatWholeNumber(slot.pendingMice)}</b> мишей!` : 'Голодний — готовий до пошуку';
+            const action = slot.status === 'searching'
+                ? `<button class="alm-advanced-secondary" disabled>⏳ Шукає…</button>`
+                : slot.status === 'ready'
+                    ? `<button class="alm-advanced-primary" onclick="window.collectAuraLarpCatMice(${index}, this)">Забрати ${formatWholeNumber(slot.pendingMice)} 🐭</button>`
+                    : `<button class="alm-advanced-primary" onclick="window.feedAuraLarpCat(${index})" ${canAct && s.fish >= cat.fish ? '' : 'disabled'}>Нагодувати: ${formatWholeNumber(cat.fish)} 🐟</button>`;
+            const replace = slot.status === 'hungry' && !slot.pendingMice ? `<button class="alm-advanced-secondary" onclick="window.removeAuraLarpCat(${index})">Зняти кота</button><button class="alm-advanced-secondary" onclick="window.openAuraLarpCatPicker(${index})">Замінити</button>` : '';
+            return `<div class="alm-cat-slot ${slot.gold ? 'gold' : ''}"><b>Місце ${index + 1}</b><div class="alm-cat-slot-title">${cat.icon} ${title}</div><div class="alm-advanced-muted">${status}</div><div class="alm-cat-slot-actions">${action}${replace}</div></div>`;
+        }).join('');
+    }
+
+    function renderAddedRoomHtml(step, selectorHtml, accessBannerHtml) {
+        const s = initAuraLarpMonsterState(); const canAct = canInteractWithRoom(step);
+        if (step === 230) {
+            const items = activeMergeItems230.map(item => {
+                const meta = getMergeMetaByLevel(item.level);
+                return `<div class="alm-merge-item" data-merge-id="${item.id}" style="left:${item.xPct}%;top:${item.yPct}%"><span class="alm-merge-emoji">${meta.icon}</span><span class="alm-merge-lvl-badge">Lv.${item.level}</span></div>`;
+            }).join('');
+            return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">🍉 Кімната 230 — Фруктова лабораторія</div>
+                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">💊 Вітаміни <b id="alm-vitamin-balance-230">${formatVitaminValue(s.vitamins)}</b></div><div class="alm-advanced-stat">📚 Всього вітамінів <b id="alm-vitamin-total-230">${formatVitaminValue(s.totalVitamins)}</b></div><div class="alm-advanced-stat">🍇 Фруктів <b id="alm-merge-active-count-230">${activeMergeItems230.length} / ${getRoom230Capacity()}</b></div><div class="alm-advanced-stat">⏱️ Респавн <b id="alm-room230-spawn-rate">${getRoom230SpawnInterval().toFixed(1)} сек</b></div><div class="alm-advanced-stat">📦 Місця <b id="alm-room230-space">${getRoom230Capacity()}</b></div></div>
+                <div class="alm-advanced-card ${canAct ? '' : 'dimmed'}"><div class="alm-zone-topbar"><span>Перетягуй два однакові фрукти один на одного</span><span id="alm-merge-active-zone-count-230">${activeMergeItems230.length} / ${getRoom230Capacity()}</span></div><div id="alm-merge-zone-230" class="alm-merge-zone">${items}<div class="alm-snow-hint">З'єднуй однакові фрукти: 2 → 1</div><div class="alm-zone-bottom-pill">За злиття нараховуються вітаміни</div></div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">⚙️ Прокачки кімнати 230</div>
+                    <div class="alm-advanced-upgrade"><div><b>⚡ Швидкість респавну</b><div class="alm-advanced-muted">Рівень ${s.room230SpawnLvl}/5 • зараз ${getRoom230SpawnInterval().toFixed(1)} сек • −0.1 сек за рівень</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-spawn-cost">${s.room230SpawnLvl>=5?'МАКС.':formatWholeNumber(getRoom230SpawnCost())+' ларпів'}</span> (перша прокачка — 100 Qa, далі x1.6)</div></div><button id="alm-room230-spawn-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Spawn()" ${canAct && s.room230SpawnLvl<5 && s.larp>=getRoom230SpawnCost()?'':'disabled'}>+</button></div>
+                    <div class="alm-advanced-upgrade"><div><b>📦 Місця на полі</b><div class="alm-advanced-muted">Рівень ${s.room230SpaceLvl}/20 • зараз ${getRoom230Capacity()} • +1 місце за рівень</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-space-cost">${s.room230SpaceLvl>=20?'МАКС.':formatWholeNumber(getRoom230SpaceCost())+' ларпів'}</span></div></div><button id="alm-room230-space-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Space()" ${canAct && s.room230SpaceLvl<20 && s.larp>=getRoom230SpaceCost()?'':'disabled'}>+</button></div>
+                    <div class="alm-advanced-upgrade"><div><b>🥕 Шанс фруктів рівня ${s.room230RareTargetLevel}</b><div class="alm-advanced-muted">Поточний шанс: <span id="alm-room230-rare-chance">${s.room230RareChancePct}% на Lv.${s.room230RareTargetLevel}</span> • +5% за рівень. Коли шанс сягає 100%, наступний рівень одразу починається з 5%.</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-rare-cost">${formatWholeNumber(getRoom230RareCost())} вітамінів</span></div></div><button id="alm-room230-rare-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Rare()" ${canAct && s.vitamins>=getRoom230RareCost()?'':'disabled'}>+</button></div>
+                    <div class="alm-advanced-muted">Коли швидкість і місткість повністю прокачані, помідори (рівень 2) гарантовано з'являються замість огірків. Нижчі рівні, які вже не можуть з'явитися, прибираються з поля.</div>
+                </div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ по зібраних вітамінах</div><div id="alm-vitamin-lb-list-230" class="alm-snow-lb-list"><div style="color:#94a3b8;font-size:0.8rem;text-align:center;padding:8px;">Завантаження...</div></div></div>`;
+        }
+        if (step === 240) {
+            const slots = renderCatSlotsHtml(s, canAct);
+            const slotUpgradeCost = s.catSlotCount >= 5 ? null : CAT_SLOT_COSTS[s.catSlotCount - 2];
+            const eggHtml = s.catEggActive
+                ? `<div class="alm-cat-egg">🥚<b>Яйце кота</b><span>Стуків: ${s.catEggHits}/4</span><button class="alm-advanced-primary" onclick="window.hitAuraLarpCatEgg()" ${canAct?'':'disabled'}>👊 Стукнути (${s.catEggHits}/4)</button></div>`
+                : `<div class="alm-cat-egg">🥚<b>Котяче яйце</b><span>Ціна: ${CAT_EGG_COST} риби • потрібно 4 рази стукнути</span><button class="alm-advanced-primary" onclick="window.buyAuraLarpCatEgg()" ${canAct && s.fish>=CAT_EGG_COST?'':'disabled'}>Купити яйце — 500 🐟</button></div>`;
+            return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">🐈 Кімната 240 — Котяче поселення</div>
+                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">🐟 Риба <b>${formatWholeNumber(s.fish)}</b></div><div class="alm-advanced-stat">🐭 Миші <b id="alm-cat-mice">${formatWholeNumber(s.mice)}</b></div><div class="alm-advanced-stat">👑 Множник ларпів <b>x${(1+s.catLarpLvl*0.05).toFixed(2)}</b></div><div class="alm-advanced-stat">🏠 Місця <b>${s.catSlotCount}/5</b></div></div>
+                <div class="alm-advanced-card">${eggHtml}<div class="alm-advanced-muted">Шанс першого кота — решта після шансів інших 11 котів (${(CAT_REMAINDER_CHANCE*100).toFixed(2)}%). Яйце коштує 500 риби; для вилуплення потрібно 4 удари.</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🏡 Місця для котів</div><div class="alm-cat-slot-grid">${slots}</div><div class="alm-advanced-upgrade"><div><b>Відкрити місце ${s.catSlotCount+1}</b><div class="alm-advanced-muted">${s.catSlotCount>=5?'Усі 5 місць відкрито':`Ціна: ${formatWholeNumber(slotUpgradeCost)} ларпів`}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpCatSlot()" ${canAct && s.catSlotCount<5 && s.larp>=slotUpgradeCost?'':'disabled'}>Відкрити</button></div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🐾 Усі коти у твоїй колекції</div><div class="alm-cat-inventory">${renderCatInventoryHtml(s)}</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за зібраними мишами</div><div id="alm-cat-mice-lb-list" class="alm-snow-lb-list">Завантаження...</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🐭 Прокачка мишачого прибутку</div><div class="alm-advanced-upgrade"><div><b>x${(1+s.catLarpLvl*0.05).toFixed(2)} ларпів</b><div class="alm-advanced-muted">Наступний рівень: x${(1+(s.catLarpLvl+1)*0.05).toFixed(2)} • ціна ${Math.round(CAT_LARP_BASE_COST*Math.pow(CAT_LARP_COST_SCALE,s.catLarpLvl))} мишей (x1.1 кожного разу)</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpCatLarp()" ${canAct && s.mice>=Math.round(CAT_LARP_BASE_COST*Math.pow(CAT_LARP_COST_SCALE,s.catLarpLvl))?'':'disabled'}>+</button></div><div class="alm-advanced-muted">Золотий кіт дає на 25% більше мишей за кожен пошук. Об'єднай 5 однакових котів у колекції, щоб отримати золотого.</div></div>
+                <div id="alm-cat-picker-modal" class="alm-cat-modal"><div class="alm-cat-modal-card"><div class="alm-side-panel-title">Оберіть кота для місця</div><div id="alm-cat-picker-list"></div><button class="alm-advanced-secondary" onclick="window.closeAuraLarpCatPicker()">Закрити</button></div></div>`;
+        }
+        if (step === 250) {
+            const next = getNextKyivResetMs(getCurrentNowMs());
+            const quests = (s.dailyQuests || []).map((q, idx) => {
+                const progress = Math.min(q.target, Number(q.progress) || 0);
+                const pct = q.target > 0 ? Math.min(100, progress / q.target * 100) : 0;
+                return `<div class="alm-quest-card ${q.completed?'completed':''}"><div class="alm-quest-head"><b>${idx+1}. ${q.title}</b><span>+${q.reward} 🪙</span></div><div class="alm-advanced-progress"><div id="alm-quest-bar-${idx}" style="width:${pct}%"></div></div><div class="alm-quest-progress" id="alm-quest-progress-${idx}">${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${q.completed?'✅ Виконано':''}</div></div>`;
+            }).join('');
+            const questCost = QUEST_LARP_BASE_COST + s.questLarpLvl;
+            return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">📜 Кімната 250 — Щоденні квести</div>
+                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">🪙 Квестові токени <b id="alm-quest-tokens">${formatWholeNumber(s.questTokens)}</b></div><div class="alm-advanced-stat">⏳ До оновлення <b id="alm-quest-reset-timer">${formatAdvancedDuration((next-getCurrentNowMs())/1000)}</b></div><div class="alm-advanced-stat">📅 День за Києвом <b>${s.dailyQuestDayKey}</b></div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🎯 Активні завдання (${s.dailyQuests.length}/ ${s.questExtraSlotUnlocked?4:3})</div><div class="alm-quest-list">${quests}</div><div class="alm-advanced-muted">Завдання оновлюються щодня о 00:00 за київським часом. Кожне доступне 24 години; нагорода в токенах нараховується автоматично.</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за зібраними квестовими токенами</div><div id="alm-quest-tokens-lb-list" class="alm-snow-lb-list">Завантаження...</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">⚙️ Покращення</div><div class="alm-advanced-upgrade"><div><b>Четвертий щоденний квест</b><div class="alm-advanced-muted">${s.questExtraSlotUnlocked?'Відкрито назавжди':'Ціна: 2.5 Qi ларпів'}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpExtraQuest()" ${canAct && !s.questExtraSlotUnlocked && s.larp>=QUEST_EXTRA_COST?'':'disabled'}>${s.questExtraSlotUnlocked?'Відкрито':'Відкрити'}</button></div>
+                    <div class="alm-advanced-upgrade"><div><b>x${(1+s.questLarpLvl*0.05).toFixed(2)} ларпів</b><div class="alm-advanced-muted">Наступне x${(1+(s.questLarpLvl+1)*0.05).toFixed(2)} • ціна ${questCost} токенів (кожен рівень +1 токен)</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpQuestLarp()" ${canAct && s.questTokens>=questCost?'':'disabled'}>+</button></div></div>`;
+        }
+        if (step === 260) {
+            return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">✨ Кімната 260 — Велика удача</div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🔮 Велика частинка магії — кімната 190</div><div class="alm-advanced-upgrade"><div><b>Шанс x5 магії: ${getLargeMagicChancePct()}%</b><div class="alm-advanced-muted">Рівень ${s.largeMagicChanceLvl}/50 • +1% за рівень</div><div class="alm-advanced-muted">Ціна: ${s.largeMagicChanceLvl>=50?'МАКС.':formatWholeNumber(getLargeMagicChanceCost())+' ларпів'}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpLargeMagic()" ${canAct && s.largeMagicChanceLvl<50 && s.larp>=getLargeMagicChanceCost()?'':'disabled'}>+</button></div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🐟 Велика риба — кімната 220</div><div class="alm-advanced-upgrade"><div><b>Шанс x5 риби: ${getLargeFishChancePct()}%</b><div class="alm-advanced-muted">Рівень ${s.largeFishChanceLvl}/50 • +1% за рівень</div><div class="alm-advanced-muted">Ціна: ${s.largeFishChanceLvl>=50?'МАКС.':formatWholeNumber(getLargeFishChanceCost())+' ларпів'}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpLargeFish()" ${canAct && s.largeFishChanceLvl<50 && s.larp>=getLargeFishChanceCost()?'':'disabled'}>+</button></div></div>
+                <div class="alm-advanced-muted">Обидва шанси мають максимум 50%. Велика знахідка множить відповідну нагороду на x5.</div>`;
+        }
+        return null;
+    }
+
+    function updateAddedRoomDynamicHud() {
+        const s = initAuraLarpMonsterState(); const now = getCurrentNowMs();
+        const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        if (activeRoomStep === 230) updateRoom230Hud();
+        if (activeRoomStep === 240) {
+            set('alm-cat-mice', formatWholeNumber(s.mice));
+            s.catSlots.slice(0, s.catSlotCount).forEach((slot, index) => {
+                if (!slot || slot.status !== 'searching' || !slot.searchEndMs) return;
+                set(`alm-cat-timer-${index}`, formatAdvancedDuration(Math.max(0, (slot.searchEndMs-now)/1000)));
+            });
+        }
+        if (activeRoomStep === 250) {
+            set('alm-quest-tokens', formatWholeNumber(s.questTokens));
+            set('alm-quest-reset-timer', formatAdvancedDuration((getNextKyivResetMs(now)-now)/1000));
+            (s.dailyQuests || []).forEach((q, idx) => {
+                const progress = Math.min(q.target, Number(q.progress) || 0); const bar = document.getElementById(`alm-quest-bar-${idx}`);
+                if (bar) bar.style.width = `${Math.min(100, progress/q.target*100)}%`;
+                set(`alm-quest-progress-${idx}`, `${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${q.completed?'✅ Виконано':''}`);
+            });
+        }
+    }
+
+    function updateAddedContentLogic(dtSeconds, now) {
+        const s = initAuraLarpMonsterState(); let needsRender = false; let changed = false;
+        if (s.maxUnlockedStep >= 230) {
+            const guaranteed = getRoom230GuaranteedLevel();
+            if (cleanMergeItemsBelow(activeMergeItems230, guaranteed, 'alm-merge-zone-230')) changed = true;
+            if (cleanMergeItemsBelow(activeMergeItems, (getMergeLv2ChancePct() >= 100 ? 2 : 1), 'alm-merge-zone')) changed = true;
+            if (activeMergeItems230.length < getRoom230Capacity()) {
+                merge230SpawnAccumSec += dtSeconds;
+                const interval = getRoom230SpawnInterval();
+                let spawned = 0;
+                while (merge230SpawnAccumSec >= interval && activeMergeItems230.length < getRoom230Capacity() && spawned < 10) {
+                    merge230SpawnAccumSec -= interval; spawnRoom230Fruit(); spawned++;
+                }
+            } else merge230SpawnAccumSec = 0;
+        }
+        if (s.catSlots && s.catSlots.some(slot => slot && slot.status === 'searching' && slot.searchEndMs && now >= slot.searchEndMs)) {
+            s.catSlots.forEach(slot => {
+                if (!slot || slot.status !== 'searching' || !slot.searchEndMs || now < slot.searchEndMs) return;
+                const cat = getCatById(slot.catId); if (!cat) return;
+                const raw = cat.min + Math.floor(Math.random() * (cat.max-cat.min+1));
+                slot.pendingMice = Math.round(raw * (slot.gold ? 1.25 : 1));
+                slot.status = 'ready'; slot.searchEndMs = null; changed = true;
+                playAddedSound('success');
+            });
+            needsRender = isAuraLarpModeActive && activeLarpSubTab === 'room' && activeRoomStep === 240;
+        }
+        const dayChanged = ensureDailyQuests(s, now);
+        const questsAwarded = updateDailyQuestProgress(s);
+        if (dayChanged || questsAwarded) {
+            changed = true;
+            needsRender = needsRender || (isAuraLarpModeActive && activeLarpSubTab === 'room' && activeRoomStep === 250);
+        }
+        if (changed) persistAuraLarpState(false);
+        if (isAuraLarpModeActive && activeLarpSubTab === 'room') updateAddedRoomDynamicHud();
+        if (needsRender) renderAuraLarpMonsterUI(false);
+        return needsRender;
+    }
+
+    function injectAddedRoomStyles() {
+        if (document.getElementById('alm-added-room-styles')) return;
+        const style = document.createElement('style'); style.id = 'alm-added-room-styles';
+        style.textContent = `
+            .alm-cat-slot-grid,.alm-quest-list,.alm-cat-inventory{display:grid;grid-template-columns:1fr;gap:10px}
+            .alm-cat-slot,.alm-quest-card{background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+            .alm-cat-slot.gold{border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.18)}
+            .alm-cat-slot-title{font-size:1.05rem;font-weight:900;color:#f8fafc}
+            .alm-cat-empty{font-size:1.4rem;color:#94a3b8;padding:8px 0}
+            .alm-cat-slot-actions{display:flex;flex-wrap:wrap;gap:6px}
+            .alm-cat-slot-actions button{flex:1 1 auto}
+            .alm-cat-egg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:1.1rem}
+            .alm-cat-egg span{font-size:.8rem;color:#cbd5e1}
+            .alm-cat-inventory-row,.alm-cat-picker-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px;border-bottom:1px solid rgba(148,163,184,.16)}
+            .alm-cat-inventory-row small,.alm-cat-picker-row small{display:block;font-size:.72rem;color:#94a3b8;margin-top:3px}
+            .alm-cat-inventory-row span:last-of-type{white-space:nowrap;color:#fde68a;font-weight:800;font-size:.8rem}
+            .alm-cat-picker-row button{margin:3px 0}
+            .alm-cat-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10050;align-items:center;justify-content:center;padding:18px}
+            .alm-cat-modal.active{display:flex}
+            .alm-cat-modal-card{width:min(620px,100%);max-height:85vh;overflow:auto;background:#1e1730;border:2px solid #f1c40f;border-radius:16px;padding:16px}
+            .alm-quest-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+            .alm-quest-head span{color:#facc15;font-weight:900;white-space:nowrap}
+            .alm-quest-card.completed{border-color:#4ade80}
+            .alm-quest-progress{font-size:.78rem;color:#cbd5e1}
+            #alm-merge-zone-230{min-height:290px}
+            @media(max-width:520px){.alm-cat-inventory-row,.alm-cat-picker-row{align-items:flex-start}.alm-cat-inventory-row button{width:100%}}
+        `;
+        document.head.appendChild(style);
+    }
+
+    // Інтеграція нових систем із наявними функціями збереження, рендеру й ігрового циклу.
+    const baseInitAdded = initAuraLarpMonsterState;
+    initAuraLarpMonsterState = function() {
+        const s = baseInitAdded();
+        ensureAddedContentState(s);
+        restoreRoom230MergeItems(s);
+        return s;
+    };
+    const basePersistAdded = persistAuraLarpState;
+    persistAuraLarpState = function(callMainSave) {
+        const s = initAuraLarpMonsterState();
+        s.savedMergeItems230 = activeMergeItems230.map(it => ({ xPct:it.xPct, yPct:it.yPct, level:it.level }));
+        basePersistAdded(callMainSave);
+    };
+    const baseRenderAdvancedAdded = renderAdvancedRoomHtml;
+    renderAdvancedRoomHtml = function(step, selectorHtml, accessBannerHtml) {
+        if ([230,240,250,260].includes(step)) return renderAddedRoomHtml(step, selectorHtml, accessBannerHtml);
+        return baseRenderAdvancedAdded(step, selectorHtml, accessBannerHtml);
+    };
+    const baseRenderAdded = renderAuraLarpMonsterUI;
+    renderAuraLarpMonsterUI = function(shouldScrollToChar) {
+        injectAddedRoomStyles();
+        baseRenderAdded(shouldScrollToChar);
+        if (activeLarpSubTab === 'room') {
+            if (activeRoomStep === 230) { bindRoom230MergeHandlers(); renderRoom230Items(); updateRoom230Hud(); }
+            else if ([240,250,260].includes(activeRoomStep)) updateAddedRoomDynamicHud();
+        }
+    };
+    const baseTickAdded = tickAuraLarpLogic;
+    tickAuraLarpLogic = function(dtSeconds) {
+        baseTickAdded(dtSeconds);
+        updateAddedContentLogic(dtSeconds, getCurrentNowMs());
+    };
+    const baseUpdateHudAdded = updateAdvancedRoomDynamicHud;
+    updateAdvancedRoomDynamicHud = function() { baseUpdateHudAdded(); updateAddedRoomDynamicHud(); };
+    const baseMergePointerMoveAdded = handleMergePointerMove;
+    handleMergePointerMove = function(event) { baseMergePointerMoveAdded(event); handleRoom230PointerMove(event); };
+    const baseMergePointerUpAdded = handleMergePointerUp;
+    handleMergePointerUp = function(event) { const before = activeMergeItems.map(it => `${it.id}:${it.level}`).join('|'); baseMergePointerUpAdded(event); const after = activeMergeItems.map(it => `${it.id}:${it.level}`).join('|'); if (before !== after) playAddedSound('merge'); };
+    const baseSnowCollectAdded = collectSnowflakeById;
+    collectSnowflakeById = function(id) { const before = activeSnowflakes.length; baseSnowCollectAdded(id); if (activeSnowflakes.length < before) playAddedSound('collect'); };
+    const baseMagicCollectAdded = collectMagicParticle;
+    collectMagicParticle = function(id) { const before = activeMagicParticles.length; baseMagicCollectAdded(id); if (activeMagicParticles.length < before) playAddedSound('collect'); };
+    const baseTrashUpAdded = handleTrashPointerUp;
+    handleTrashPointerUp = function(event) { const before = activeTrashItems.length; baseTrashUpAdded(event); if (activeTrashItems.length < before) playAddedSound('collect'); };
+
+    document.addEventListener('click', event => {
+        if (event.target && event.target.closest && event.target.closest('#tab-aura-larp-monster button')) playAddedSound('click');
+    }, true);
+    window.addEventListener('pointermove', handleRoom230PointerMove);
+    window.addEventListener('pointerup', handleRoom230PointerUp);
+    window.addEventListener('pointercancel', () => { draggingMerge230Id = null; });
+
+    window.buyAuraLarp230Spawn = buyRoom230SpawnUpgrade;
+    window.buyAuraLarp230Space = buyRoom230SpaceUpgrade;
+    window.buyAuraLarp230Rare = buyRoom230RareUpgrade;
+    window.buyAuraLarpCatEgg = buyCatEgg;
+    window.hitAuraLarpCatEgg = hitCatEgg;
+    window.openAuraLarpCatPicker = openCatPicker;
+    window.closeAuraLarpCatPicker = closeCatPicker;
+    window.assignAuraLarpCat = assignCatToSlot;
+    window.removeAuraLarpCat = removeCatFromSlot;
+    window.feedAuraLarpCat = feedCat;
+    window.collectAuraLarpCatMice = collectCatMice;
+    window.combineAuraLarpGoldenCat = combineGoldenCat;
+    window.buyAuraLarpCatLarp = buyCatLarpUpgrade;
+    window.buyAuraLarpCatSlot = buyCatSlotUpgrade;
+    window.buyAuraLarpExtraQuest = buyExtraDailyQuest;
+    window.buyAuraLarpQuestLarp = buyQuestLarpUpgrade;
+    window.buyAuraLarpLargeMagic = buyLargeMagicChanceUpgrade;
+    window.buyAuraLarpLargeFish = buyLargeFishChanceUpgrade;
 
     // ------------------------------------------
     // ГЛОБАЛЬНІ СЛУХАЧІ ТА ЕКСПОРТ ФУНКЦІЙ
@@ -9708,11 +10712,11 @@
             if (activeRoomStep === 20) renderSnowLeaderboardList();
             else if (activeRoomStep === 30) renderTrashLeaderboardList();
             else if (activeRoomStep === 50) renderFeatherLeaderboardList();
-            else if (activeRoomStep === 70) renderVitaminLeaderboardList();
+            else if (activeRoomStep === 70 || activeRoomStep === 230) renderVitaminLeaderboardList();
             else if (activeRoomStep === 120) renderStoneLeaderboardList();
             else if (activeRoomStep === 140) renderFireSnowLeaderboardList();
             else if (activeRoomStep === 150) renderOrangutanHeadLeaderboardList();
-            else if ([170, 190, 200, 220].includes(activeRoomStep)) renderAdvancedRoomLeaderboards();
+            else if ([170, 190, 200, 220, 240, 250].includes(activeRoomStep)) renderAdvancedRoomLeaderboards();
         }
     }, 3000);
 
@@ -9726,7 +10730,13 @@
             prevOnMainGameLoaded(rootStateArg);
         }
         const s = initAuraLarpMonsterState();
+        ensureAddedContentState(s);
+        attachStateToRoot(s);
+        if (typeof window.syncFullAccountToFirebase === 'function') {
+            window.syncFullAccountToFirebase();
+        }
         injectAuraLarpStyles();
+        injectAddedRoomStyles();
         ensureAuraLarpEntryButton();
         if (s.wasActive) {
             enterAuraLarpMonsterMode();
@@ -9736,8 +10746,9 @@
     };
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', ensureAuraLarpEntryButton);
+        document.addEventListener('DOMContentLoaded', () => { injectAddedRoomStyles(); ensureAuraLarpEntryButton(); });
     } else {
+        injectAddedRoomStyles();
         ensureAuraLarpEntryButton();
     }
 
