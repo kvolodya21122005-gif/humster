@@ -9913,7 +9913,12 @@
         s.totalQuestTokensCollected = Math.max(0, Number(s.totalQuestTokensCollected) || 0);
         s.questExtraSlotUnlocked = Boolean(s.questExtraSlotUnlocked);
         s.questLarpLvl = Math.max(0, Math.floor(Number(s.questLarpLvl) || 0));
-        s.dailyQuests = Array.isArray(s.dailyQuests) ? s.dailyQuests.slice(0, 4) : [];
+        s.dailyQuests = Array.isArray(s.dailyQuests) ? s.dailyQuests.slice(0, 4).map(q => {
+            if (!q || typeof q !== 'object') return q;
+            // У старій версії завершений квест уже автоматично видавав нагороду.
+            // Не дозволяємо повторно забрати такі старі винагороди після оновлення.
+            return { ...q, claimed: q.claimed === undefined ? Boolean(q.completed) : Boolean(q.claimed) };
+        }) : [];
         s.dailyQuestSnapshot = s.dailyQuestSnapshot && typeof s.dailyQuestSnapshot === 'object' ? s.dailyQuestSnapshot : null;
         s.largeMagicChanceLvl = Math.min(50, Math.max(0, Math.floor(Number(s.largeMagicChanceLvl) || 0)));
         s.largeFishChanceLvl = Math.min(50, Math.max(0, Math.floor(Number(s.largeFishChanceLvl) || 0)));
@@ -10382,7 +10387,7 @@
         const chosen = [];
         while (chosen.length < count && candidates.length) {
             const idx = Math.floor(Math.random() * candidates.length);
-            const [entry] = candidates.splice(idx, 1); chosen.push({ ...entry, progress:0, completed:false });
+            const [entry] = candidates.splice(idx, 1); chosen.push({ ...entry, progress:0, completed:false, claimed:false });
         }
         return chosen;
     }
@@ -10402,20 +10407,49 @@
     }
     function updateDailyQuestProgress(s) {
         const baseline = s.dailyQuestSnapshot || getQuestSnapshot(s);
-        let awarded = false;
+        let completedAny = false;
         (s.dailyQuests || []).forEach(q => {
-            if (!q || q.completed) return;
+            if (!q) return;
+            // Старі завершені квести вже автоматично видавали токени у попередній версії.
+            // Позначаємо їх забраними, щоб не видати нагороду вдруге після оновлення.
+            if (q.claimed === undefined) q.claimed = Boolean(q.completed);
+            if (q.completed) return;
             const current = getQuestMetricValue(q.metric, s);
             q.progress = Math.min(q.target, Math.max(0, current - Number(baseline[q.metric] || 0)));
             if (q.progress >= q.target) {
                 q.completed = true;
-                s.questTokens += q.reward;
-                s.totalQuestTokensCollected = (Number(s.totalQuestTokensCollected) || 0) + q.reward;
-                awarded = true;
+                q.claimed = false;
+                completedAny = true;
                 playAddedSound('quest');
             }
         });
-        return awarded;
+        return completedAny;
+    }
+    function claimDailyQuestReward(index) {
+        // Забрати нагороду можна лише фізично перебуваючи у відкритій кімнаті 250.
+        if (!isAdvancedRoomLive(250)) return false;
+        const s = initAuraLarpMonsterState();
+        const questIndex = Math.floor(Number(index));
+        if (!Number.isInteger(questIndex) || questIndex < 0 || questIndex >= s.dailyQuests.length) return false;
+        const quest = s.dailyQuests[questIndex];
+        if (!quest || !quest.completed) return false;
+        if (quest.claimed === undefined && quest.completed) {
+            // Додаткова міграція для старих збережень, де квест завершено до ручного збору.
+            quest.claimed = true;
+            persistAuraLarpState(false);
+            return false;
+        }
+        if (quest.claimed) return false;
+        const reward = Math.max(0, Math.floor(Number(quest.reward) || 0));
+        if (reward <= 0) return false;
+        // Спершу фіксуємо claimed, щоб повторне/подвійне натискання не видало нагороду двічі.
+        quest.claimed = true;
+        s.questTokens = Math.max(0, Number(s.questTokens) || 0) + reward;
+        s.totalQuestTokensCollected = (Number(s.totalQuestTokensCollected) || 0) + reward;
+        playAddedSound('quest');
+        persistAuraLarpState(true);
+        renderAuraLarpMonsterUI(false);
+        return true;
     }
     function buyExtraDailyQuest() {
         const s = initAuraLarpMonsterState(); if (!canInteractWithRoom(250) || s.questExtraSlotUnlocked || s.larp < QUEST_EXTRA_COST) return;
@@ -10502,12 +10536,17 @@
             const quests = (s.dailyQuests || []).map((q, idx) => {
                 const progress = Math.min(q.target, Number(q.progress) || 0);
                 const pct = q.target > 0 ? Math.min(100, progress / q.target * 100) : 0;
-                return `<div class="alm-quest-card ${q.completed?'completed':''}"><div class="alm-quest-head"><b>${idx+1}. ${q.title}</b><span>+${q.reward} 🪙</span></div><div class="alm-advanced-progress"><div id="alm-quest-bar-${idx}" style="width:${pct}%"></div></div><div class="alm-quest-progress" id="alm-quest-progress-${idx}">${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${q.completed?'✅ Виконано':''}</div></div>`;
+                const claimed = q.claimed === undefined ? Boolean(q.completed) : Boolean(q.claimed);
+                const claimHtml = q.completed && !claimed
+                    ? `<button class="alm-advanced-primary alm-quest-claim-btn" onclick="window.claimAuraLarpQuestReward(${idx})" ${canAct ? '' : 'disabled'}>🎁 Забрати +${q.reward} токенів</button>`
+                    : (q.completed && claimed ? `<div class="alm-quest-progress">✅ Нагороду отримано</div>` : '');
+                const statusText = q.completed ? (claimed ? '✅ Виконано' : '✅ Виконано — заберіть нагороду') : '';
+                return `<div class="alm-quest-card ${q.completed?'completed':''}"><div class="alm-quest-head"><b>${idx+1}. ${q.title}</b><span>+${q.reward} 🪙</span></div><div class="alm-advanced-progress"><div id="alm-quest-bar-${idx}" style="width:${pct}%"></div></div><div class="alm-quest-progress" id="alm-quest-progress-${idx}">${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${statusText}</div>${claimHtml}</div>`;
             }).join('');
             const questCost = QUEST_LARP_BASE_COST + s.questLarpLvl;
             return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">📜 Кімната 250 — Щоденні квести</div>
                 <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">🪙 Квестові токени <b id="alm-quest-tokens">${formatWholeNumber(s.questTokens)}</b></div><div class="alm-advanced-stat">⏳ До оновлення <b id="alm-quest-reset-timer">${formatAdvancedDuration((next-getCurrentNowMs())/1000)}</b></div><div class="alm-advanced-stat">📅 День за Києвом <b>${s.dailyQuestDayKey}</b></div></div>
-                <div class="alm-advanced-card"><div class="alm-side-panel-title">🎯 Активні завдання (${s.dailyQuests.length}/ ${s.questExtraSlotUnlocked?4:3})</div><div class="alm-quest-list">${quests}</div><div class="alm-advanced-muted">Завдання оновлюються щодня о 00:00 за київським часом. Кожне доступне 24 години; нагорода в токенах нараховується автоматично.</div></div>
+                <div class="alm-advanced-card"><div class="alm-side-panel-title">🎯 Активні завдання (${s.dailyQuests.length}/ ${s.questExtraSlotUnlocked?4:3})</div><div class="alm-quest-list">${quests}</div><div class="alm-advanced-muted">Завдання оновлюються щодня о 00:00 за київським часом і доступні 24 години. Після виконання заберіть токени кнопкою на картці квесту. Забрати нагороду можна лише перебуваючи у кімнаті 250; незабрані нагороди зникають під час щоденного оновлення.</div></div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ за зібраними квестовими токенами</div><div id="alm-quest-tokens-lb-list" class="alm-snow-lb-list">Завантаження...</div></div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">⚙️ Покращення</div><div class="alm-advanced-upgrade"><div><b>Четвертий щоденний квест</b><div class="alm-advanced-muted">${s.questExtraSlotUnlocked?'Відкрито назавжди':'Ціна: 2.5 Qi ларпів'}</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpExtraQuest()" ${canAct && !s.questExtraSlotUnlocked && s.larp>=QUEST_EXTRA_COST?'':'disabled'}>${s.questExtraSlotUnlocked?'Відкрито':'Відкрити'}</button></div>
                     <div class="alm-advanced-upgrade"><div><b>x${(1+s.questLarpLvl*0.05).toFixed(2)} ларпів</b><div class="alm-advanced-muted">Наступне x${(1+(s.questLarpLvl+1)*0.05).toFixed(2)} • ціна ${questCost} токенів (кожен рівень +1 токен)</div></div><button class="alm-advanced-primary" onclick="window.buyAuraLarpQuestLarp()" ${canAct && s.questTokens>=questCost?'':'disabled'}>+</button></div></div>`;
@@ -10538,7 +10577,9 @@
             (s.dailyQuests || []).forEach((q, idx) => {
                 const progress = Math.min(q.target, Number(q.progress) || 0); const bar = document.getElementById(`alm-quest-bar-${idx}`);
                 if (bar) bar.style.width = `${Math.min(100, progress/q.target*100)}%`;
-                set(`alm-quest-progress-${idx}`, `${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${q.completed?'✅ Виконано':''}`);
+                const claimed = q.claimed === undefined ? Boolean(q.completed) : Boolean(q.claimed);
+                const status = q.completed ? (claimed ? '✅ Виконано' : '✅ Виконано — заберіть нагороду') : '';
+                set(`alm-quest-progress-${idx}`, `${formatWholeNumber(progress)} / ${formatWholeNumber(q.target)} ${status}`);
             });
         }
     }
@@ -10679,6 +10720,7 @@
     window.buyAuraLarpCatLarp = buyCatLarpUpgrade;
     window.buyAuraLarpCatSlot = buyCatSlotUpgrade;
     window.buyAuraLarpExtraQuest = buyExtraDailyQuest;
+    window.claimAuraLarpQuestReward = claimDailyQuestReward;
     window.buyAuraLarpQuestLarp = buyQuestLarpUpgrade;
     window.buyAuraLarpLargeMagic = buyLargeMagicChanceUpgrade;
     window.buyAuraLarpLargeFish = buyLargeFishChanceUpgrade;
