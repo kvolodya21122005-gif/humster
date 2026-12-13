@@ -9972,6 +9972,14 @@
         const base = (s.room230SpawnLvl >= 5 && s.room230SpaceLvl >= 20) ? 2 : 1;
         return Math.max(base, s.room230GuaranteedLevel || 1);
     }
+
+    // Прокачка шансу помідорів із кімнати 70 діє і на спавн у кімнаті 230.
+    // При 100% усі огірки замінюються помідорами; до 100% діє відповідний шанс.
+    function getRoom230EffectiveGuaranteedLevel() {
+        const room230Level = getRoom230GuaranteedLevel();
+        const room70Level = getMergeLv2ChancePct() >= 100 ? 2 : 1;
+        return Math.max(room230Level, room70Level);
+    }
     function getLargeMagicChancePct() { const s = initAuraLarpMonsterState(); return Math.min(50, (s.largeMagicChanceLvl || 0)); }
     function getLargeFishChancePct() { const s = initAuraLarpMonsterState(); return Math.min(50, (s.largeFishChanceLvl || 0)); }
     function getLargeMagicChanceCost() { const s = initAuraLarpMonsterState(); return Math.round(LARGE_MAGIC_BASE_COST * Math.pow(1.12, s.largeMagicChanceLvl || 0)); }
@@ -10002,8 +10010,14 @@
         const s = initAuraLarpMonsterState();
         const cap = getRoom230Capacity();
         if (activeMergeItems230.length >= cap) return false;
-        const guaranteed = getRoom230GuaranteedLevel();
+        const guaranteed = getRoom230EffectiveGuaranteedLevel();
         let level = guaranteed;
+
+        // Та сама прокачка з кімнати 70: шанс Lv.2 (помідора) замість Lv.1 (огірка).
+        // Якщо кімната 230 вже гарантує Lv.2 або вище, нижчий фрукт не спавниться.
+        const tomatoChance = getMergeLv2ChancePct();
+        if (guaranteed < 2 && tomatoChance > 0 && Math.random() < tomatoChance / 100) level = 2;
+
         const rareChance = Math.max(0, Math.min(100, Number(s.room230RareChancePct) || 0));
         if (s.room230RareTargetLevel > guaranteed && rareChance > 0 && Math.random() < rareChance / 100) level = s.room230RareTargetLevel;
         const item = { id: nextMerge230Id++, xPct: Number((10 + Math.random() * 80).toFixed(2)), yPct: Number((18 + Math.random() * 68).toFixed(2)), level };
@@ -10114,6 +10128,7 @@
         set('alm-merge-active-zone-count-230', `${activeMergeItems230.length} / ${getRoom230Capacity()}`);
         set('alm-room230-spawn-rate', `${getRoom230SpawnInterval().toFixed(1)} сек`);
         set('alm-room230-space', String(getRoom230Capacity()));
+        set('alm-room230-tomato-chance', `${getMergeLv2ChancePct()}%`);
         set('alm-room230-rare-chance', `${s.room230RareChancePct}% на Lv.${s.room230RareTargetLevel}`);
         const spawnBtn = document.getElementById('alm-room230-spawn-upg');
         const spaceBtn = document.getElementById('alm-room230-space-upg');
@@ -10457,13 +10472,13 @@
                 return `<div class="alm-merge-item" data-merge-id="${item.id}" style="left:${item.xPct}%;top:${item.yPct}%"><span class="alm-merge-emoji">${meta.icon}</span><span class="alm-merge-lvl-badge">Lv.${item.level}</span></div>`;
             }).join('');
             return `${selectorHtml}${accessBannerHtml}<div class="alm-section-heading">🍉 Кімната 230 — Фруктова лабораторія</div>
-                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">💊 Вітаміни <b id="alm-vitamin-balance-230">${formatVitaminValue(s.vitamins)}</b></div><div class="alm-advanced-stat">📚 Всього вітамінів <b id="alm-vitamin-total-230">${formatVitaminValue(s.totalVitamins)}</b></div><div class="alm-advanced-stat">🍇 Фруктів <b id="alm-merge-active-count-230">${activeMergeItems230.length} / ${getRoom230Capacity()}</b></div><div class="alm-advanced-stat">⏱️ Респавн <b id="alm-room230-spawn-rate">${getRoom230SpawnInterval().toFixed(1)} сек</b></div><div class="alm-advanced-stat">📦 Місця <b id="alm-room230-space">${getRoom230Capacity()}</b></div></div>
+                <div class="alm-advanced-stats-grid"><div class="alm-advanced-stat">💊 Вітаміни <b id="alm-vitamin-balance-230">${formatVitaminValue(s.vitamins)}</b></div><div class="alm-advanced-stat">📚 Всього вітамінів <b id="alm-vitamin-total-230">${formatVitaminValue(s.totalVitamins)}</b></div><div class="alm-advanced-stat">🍇 Фруктів <b id="alm-merge-active-count-230">${activeMergeItems230.length} / ${getRoom230Capacity()}</b></div><div class="alm-advanced-stat">⏱️ Респавн <b id="alm-room230-spawn-rate">${getRoom230SpawnInterval().toFixed(1)} сек</b></div><div class="alm-advanced-stat">📦 Місця <b id="alm-room230-space">${getRoom230Capacity()}</b></div><div class="alm-advanced-stat">🍅 Шанс помідора (прокачка кімнати 70) <b id="alm-room230-tomato-chance">${getMergeLv2ChancePct()}%</b></div></div>
                 <div class="alm-advanced-card ${canAct ? '' : 'dimmed'}"><div class="alm-zone-topbar"><span>Перетягуй два однакові фрукти один на одного</span><span id="alm-merge-active-zone-count-230">${activeMergeItems230.length} / ${getRoom230Capacity()}</span></div><div id="alm-merge-zone-230" class="alm-merge-zone">${items}<div class="alm-snow-hint">З'єднуй однакові фрукти: 2 → 1</div><div class="alm-zone-bottom-pill">За злиття нараховуються вітаміни</div></div></div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">⚙️ Прокачки кімнати 230</div>
                     <div class="alm-advanced-upgrade"><div><b>⚡ Швидкість респавну</b><div class="alm-advanced-muted">Рівень ${s.room230SpawnLvl}/5 • зараз ${getRoom230SpawnInterval().toFixed(1)} сек • −0.1 сек за рівень</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-spawn-cost">${s.room230SpawnLvl>=5?'МАКС.':formatWholeNumber(getRoom230SpawnCost())+' ларпів'}</span> (перша прокачка — 100 Qa, далі x1.6)</div></div><button id="alm-room230-spawn-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Spawn()" ${canAct && s.room230SpawnLvl<5 && s.larp>=getRoom230SpawnCost()?'':'disabled'}>+</button></div>
                     <div class="alm-advanced-upgrade"><div><b>📦 Місця на полі</b><div class="alm-advanced-muted">Рівень ${s.room230SpaceLvl}/20 • зараз ${getRoom230Capacity()} • +1 місце за рівень</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-space-cost">${s.room230SpaceLvl>=20?'МАКС.':formatWholeNumber(getRoom230SpaceCost())+' ларпів'}</span></div></div><button id="alm-room230-space-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Space()" ${canAct && s.room230SpaceLvl<20 && s.larp>=getRoom230SpaceCost()?'':'disabled'}>+</button></div>
                     <div class="alm-advanced-upgrade"><div><b>🥕 Шанс фруктів рівня ${s.room230RareTargetLevel}</b><div class="alm-advanced-muted">Поточний шанс: <span id="alm-room230-rare-chance">${s.room230RareChancePct}% на Lv.${s.room230RareTargetLevel}</span> • +5% за рівень. Коли шанс сягає 100%, наступний рівень одразу починається з 5%.</div><div class="alm-advanced-muted">Ціна: <span id="alm-room230-rare-cost">${formatWholeNumber(getRoom230RareCost())} вітамінів</span></div></div><button id="alm-room230-rare-upg" class="alm-advanced-primary" onclick="window.buyAuraLarp230Rare()" ${canAct && s.vitamins>=getRoom230RareCost()?'':'disabled'}>+</button></div>
-                    <div class="alm-advanced-muted">Коли швидкість і місткість повністю прокачані, помідори (рівень 2) гарантовано з'являються замість огірків. Нижчі рівні, які вже не можуть з'явитися, прибираються з поля.</div>
+                    <div class="alm-advanced-muted">Прокачка шансу помідорів у кімнаті 70 також діє тут: кожен її рівень додає +10% шансу помідора замість огірка. При 100% помідори гарантовані, а огірки, які вже не можуть з'явитися, прибираються з поля. Власна прокачка швидкості й місткості кімнати 230 також гарантує помідори після повного прокачування.</div>
                 </div>
                 <div class="alm-advanced-card"><div class="alm-side-panel-title">🏆 Топ по зібраних вітамінах</div><div id="alm-vitamin-lb-list-230" class="alm-snow-lb-list"><div style="color:#94a3b8;font-size:0.8rem;text-align:center;padding:8px;">Завантаження...</div></div></div>`;
         }
@@ -10531,7 +10546,7 @@
     function updateAddedContentLogic(dtSeconds, now) {
         const s = initAuraLarpMonsterState(); let needsRender = false; let changed = false;
         if (s.maxUnlockedStep >= 230) {
-            const guaranteed = getRoom230GuaranteedLevel();
+            const guaranteed = getRoom230EffectiveGuaranteedLevel();
             if (cleanMergeItemsBelow(activeMergeItems230, guaranteed, 'alm-merge-zone-230')) changed = true;
             if (cleanMergeItemsBelow(activeMergeItems, (getMergeLv2ChancePct() >= 100 ? 2 : 1), 'alm-merge-zone')) changed = true;
             if (activeMergeItems230.length < getRoom230Capacity()) {
